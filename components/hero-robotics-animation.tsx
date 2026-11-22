@@ -18,7 +18,6 @@ interface RadarTarget {
   distanceRatio: number;
   label: string;
   pingAlpha: number;
-  pingTime: number;
 }
 
 export function HeroRoboticsAnimation({ className = "" }: { className?: string }) {
@@ -28,7 +27,6 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Check reduced motion preference
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
@@ -51,9 +49,8 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.targetX = e.clientX - rect.left;
-      mouse.targetY = e.clientY - rect.top;
+      mouse.targetX = e.clientX;
+      mouse.targetY = e.clientY;
     };
 
     const handleMouseLeave = () => {
@@ -64,12 +61,11 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mouseout", handleMouseLeave, { passive: true });
 
-    // Sizing & DPI handling
+    // Sizing: always use viewport dimensions to prevent oversized canvas textures
     const resize = () => {
-      const parent = canvas.parentElement;
-      width = parent?.clientWidth || window.innerWidth;
-      height = parent?.clientHeight || window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -91,20 +87,6 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
       }, 150);
     };
     window.addEventListener("resize", handleResize, { passive: true });
-
-    // IntersectionObserver to pause loop when hero is out of view
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-        if (isVisible) {
-          cancelAnimationFrame(animationFrameId);
-          lastTime = performance.now();
-          render(lastTime);
-        }
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(canvas);
 
     // =========================================================================
     // 1. PCB CIRCUIT TRACES & DATA PACKETS
@@ -135,59 +117,56 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
           return {
             x: p1.x + (p2.x - p1.x) * ratio,
             y: p1.y + (p2.y - p1.y) * ratio,
-            dx: (p2.x - p1.x) / segLen,
-            dy: (p2.y - p1.y) / segLen,
           };
         }
         accumulated += segLen;
       }
-      return { x: points[points.length - 1].x, y: points[points.length - 1].y, dx: 0, dy: 0 };
+      return { x: points[points.length - 1].x, y: points[points.length - 1].y };
     };
 
     const initTraces = () => {
       traces = [];
       const isMobile = width < 768;
 
-      // Define responsive geometric circuit routes
       const traceDefs = [
-        // Top Left Logic Bus
+        // Top Left Main Bus
         [
-          { x: 0, y: height * 0.18 },
-          { x: width * 0.22, y: height * 0.18 },
-          { x: width * 0.28, y: height * 0.24 },
-          { x: width * 0.44, y: height * 0.24 },
+          { x: 0, y: height * 0.16 },
+          { x: width * 0.22, y: height * 0.16 },
+          { x: width * 0.28, y: height * 0.22 },
+          { x: width * 0.44, y: height * 0.22 },
         ],
-        // Top Secondary Bus
+        // Top Overhead Track
         [
-          { x: width * 0.08, y: 0 },
-          { x: width * 0.08, y: height * 0.12 },
+          { x: width * 0.06, y: 0 },
+          { x: width * 0.06, y: height * 0.1 },
           { x: width * 0.14, y: height * 0.18 },
-          { x: width * 0.32, y: height * 0.18 },
-          { x: width * 0.38, y: height * 0.12 },
-          { x: width * 0.52, y: height * 0.12 },
+          { x: width * 0.36, y: height * 0.18 },
+          { x: width * 0.42, y: height * 0.12 },
+          { x: width * 0.6, y: height * 0.12 },
         ],
         // Right Side Sensor Highway
         [
-          { x: width, y: height * 0.28 },
-          { x: width * 0.78, y: height * 0.28 },
-          { x: width * 0.72, y: height * 0.34 },
-          { x: width * 0.72, y: height * 0.58 },
-          { x: width * 0.66, y: height * 0.64 },
-          { x: width * 0.52, y: height * 0.64 },
+          { x: width, y: height * 0.26 },
+          { x: width * 0.82, y: height * 0.26 },
+          { x: width * 0.74, y: height * 0.34 },
+          { x: width * 0.74, y: height * 0.58 },
+          { x: width * 0.68, y: height * 0.64 },
+          { x: width * 0.48, y: height * 0.64 },
         ],
-        // Bottom-Right Motor Control Line
+        // Bottom-Right Line
         [
-          { x: width, y: height * 0.72 },
-          { x: width * 0.82, y: height * 0.72 },
-          { x: width * 0.76, y: height * 0.78 },
-          { x: width * 0.58, y: height * 0.78 },
+          { x: width, y: height * 0.75 },
+          { x: width * 0.82, y: height * 0.75 },
+          { x: width * 0.74, y: height * 0.82 },
+          { x: width * 0.52, y: height * 0.82 },
         ],
-        // Left Mid Embedded Bus
+        // Mid-Left Bus
         [
-          { x: 0, y: height * 0.48 },
-          { x: width * 0.16, y: height * 0.48 },
-          { x: width * 0.22, y: height * 0.54 },
-          { x: width * 0.36, y: height * 0.54 },
+          { x: 0, y: height * 0.46 },
+          { x: width * 0.18, y: height * 0.46 },
+          { x: width * 0.24, y: height * 0.52 },
+          { x: width * 0.38, y: height * 0.52 },
         ],
       ];
 
@@ -200,9 +179,9 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         for (let k = 0; k < packetCount; k++) {
           packets.push({
             distance: (totalLength / packetCount) * k + Math.random() * 40,
-            speed: 55 + Math.random() * 45, // px per second
-            length: 24 + Math.random() * 18,
-            color: Math.random() > 0.3 ? "#ff6b00" : "#ffaa40",
+            speed: 65 + Math.random() * 50,
+            length: 30 + Math.random() * 20,
+            color: Math.random() > 0.4 ? "#ff6b00" : "#ffaa40",
           });
         }
 
@@ -223,27 +202,26 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
 
     const initRadarTargets = () => {
       radarTargets = [
-        { angle: 0.42, distanceRatio: 0.35, label: "OBSTACLE_01", pingAlpha: 0, pingTime: 0 },
-        { angle: 1.18, distanceRatio: 0.68, label: "ROVER_BEACON", pingAlpha: 0, pingTime: 0 },
-        { angle: 2.35, distanceRatio: 0.48, label: "SONAR_ECHO", pingAlpha: 0, pingTime: 0 },
-        { angle: 3.54, distanceRatio: 0.82, label: "TELEMETRY_TX", pingAlpha: 0, pingTime: 0 },
-        { angle: 4.45, distanceRatio: 0.55, label: "WAYPOINT_A", pingAlpha: 0, pingTime: 0 },
-        { angle: 5.62, distanceRatio: 0.74, label: "IMU_CALIBRATED", pingAlpha: 0, pingTime: 0 },
+        { angle: 0.45, distanceRatio: 0.36, label: "OBSTACLE_01", pingAlpha: 0 },
+        { angle: 1.25, distanceRatio: 0.7, label: "ROVER_BEACON", pingAlpha: 0 },
+        { angle: 2.4, distanceRatio: 0.5, label: "SONAR_ECHO", pingAlpha: 0 },
+        { angle: 3.6, distanceRatio: 0.84, label: "TELEMETRY_TX", pingAlpha: 0 },
+        { angle: 4.5, distanceRatio: 0.58, label: "WAYPOINT_A", pingAlpha: 0 },
+        { angle: 5.7, distanceRatio: 0.76, label: "IMU_CALIB", pingAlpha: 0 },
       ];
     };
 
     initRadarTargets();
 
     let radarAngle = 0;
-    const radarSpeed = 1.35; // radians per second
+    const radarSpeed = 1.4; // rad/s
 
     // =========================================================================
     // 3. PERSPECTIVE TERRAIN GRID (AUTONOMOUS HORIZON)
     // =========================================================================
     let gridOffset = 0;
-    const gridSpeed = 24; // px per second
+    const gridSpeed = 28;
 
-    // Main animation loop with delta-time
     let lastTime = performance.now();
 
     const render = (currentTime: number) => {
@@ -253,47 +231,37 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
       lastTime = currentTime;
 
       // Mouse smooth interpolation
-      mouse.x += (mouse.targetX - mouse.x) * 0.05;
-      mouse.y += (mouse.targetY - mouse.y) * 0.05;
+      mouse.x += (mouse.targetX - mouse.x) * 0.08;
+      mouse.y += (mouse.targetY - mouse.y) * 0.08;
 
       ctx.clearRect(0, 0, width, height);
 
       const isMobile = width < 768;
 
-      // Radar center configuration
-      const radarCenterX = isMobile ? width * 0.78 : width * 0.72;
-      const radarCenterY = height * 0.42;
-      const radarRadius = Math.min(width, height) * (isMobile ? 0.38 : 0.36);
+      // Center radar on right side (desktop) or center-right (mobile)
+      const radarCenterX = isMobile ? width * 0.8 : width * 0.74;
+      const radarCenterY = height * 0.44;
+      const radarRadius = Math.min(width, height) * (isMobile ? 0.36 : 0.38);
 
       // =======================================================================
-      // A. PERSPECTIVE 3D GROUND GRID (TERRAIN / ROVER RUNWAY)
+      // A. PERSPECTIVE 3D GROUND HORIZON GRID
       // =======================================================================
-      const horizonY = height * 0.62;
+      const horizonY = height * 0.6;
       const groundHeight = height - horizonY;
 
       if (groundHeight > 20) {
         gridOffset = (gridOffset + gridSpeed * dt) % 40;
 
         ctx.save();
-        // Fading mask for perspective ground
-        const groundGrad = ctx.createLinearGradient(0, horizonY, 0, height);
-        groundGrad.addColorStop(0, "rgba(255, 107, 0, 0)");
-        groundGrad.addColorStop(0.15, "rgba(255, 107, 0, 0.04)");
-        groundGrad.addColorStop(0.65, "rgba(255, 107, 0, 0.08)");
-        groundGrad.addColorStop(1, "rgba(8, 8, 8, 0.95)");
-
-        ctx.fillStyle = groundGrad;
-        ctx.fillRect(0, horizonY, width, groundHeight);
-
-        // Horizon hairline glow
+        // Perspective Horizon Line (Vibrant Laser Orange)
         ctx.beginPath();
         const horizGlow = ctx.createLinearGradient(0, 0, width, 0);
-        horizGlow.addColorStop(0, "rgba(255, 107, 0, 0)");
-        horizGlow.addColorStop(0.3, "rgba(255, 107, 0, 0.35)");
-        horizGlow.addColorStop(0.7, "rgba(255, 107, 0, 0.35)");
-        horizGlow.addColorStop(1, "rgba(255, 107, 0, 0)");
+        horizGlow.addColorStop(0, "rgba(255, 107, 0, 0.1)");
+        horizGlow.addColorStop(0.3, "rgba(255, 107, 0, 0.75)");
+        horizGlow.addColorStop(0.7, "rgba(255, 107, 0, 0.75)");
+        horizGlow.addColorStop(1, "rgba(255, 107, 0, 0.1)");
         ctx.strokeStyle = horizGlow;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1.5;
         ctx.moveTo(0, horizonY);
         ctx.lineTo(width, horizonY);
         ctx.stroke();
@@ -301,8 +269,8 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         // Radiating Perspective Lines
         const vanishingX = width * 0.65;
         const lineCount = isMobile ? 12 : 22;
-        ctx.strokeStyle = "rgba(255, 107, 0, 0.07)";
-        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = "rgba(255, 107, 0, 0.22)";
+        ctx.lineWidth = 1;
 
         for (let i = 0; i <= lineCount; i++) {
           const bottomX = (width / lineCount) * i;
@@ -313,17 +281,16 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         }
 
         // Horizontal Grid Bars advancing toward viewer
-        const barSteps = isMobile ? 7 : 12;
+        const barSteps = isMobile ? 8 : 12;
         for (let i = 1; i <= barSteps; i++) {
           const progress = (i * 40 - gridOffset) / (barSteps * 40);
           if (progress <= 0) continue;
-          // Exponential spacing for realistic 3D perspective
-          const py = horizonY + Math.pow(progress, 2.2) * groundHeight;
-          const alpha = Math.sin(progress * Math.PI) * 0.12;
+          const py = horizonY + Math.pow(progress, 2.1) * groundHeight;
+          const alpha = Math.sin(progress * Math.PI) * 0.32;
 
           ctx.beginPath();
           ctx.strokeStyle = `rgba(255, 122, 26, ${alpha})`;
-          ctx.lineWidth = 0.8 + progress * 0.8;
+          ctx.lineWidth = 0.9 + progress * 1.2;
           ctx.moveTo(0, py);
           ctx.lineTo(width, py);
           ctx.stroke();
@@ -338,10 +305,10 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
       traces.forEach((trace) => {
         const pts = trace.points;
 
-        // Draw circuit track
+        // Draw circuit track (Vibrant, Visible)
         ctx.beginPath();
-        ctx.strokeStyle = "rgba(255, 107, 0, 0.14)";
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "rgba(255, 107, 0, 0.35)";
+        ctx.lineWidth = 1.5;
         ctx.moveTo(pts[0].x, pts[0].y);
         for (let i = 1; i < pts.length; i++) {
           ctx.lineTo(pts[i].x, pts[i].y);
@@ -352,16 +319,16 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         pts.forEach((pt, idx) => {
           if (idx === 0 || idx === pts.length - 1) {
             ctx.beginPath();
-            ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(255, 107, 0, 0.4)";
+            ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 107, 0, 0.65)";
             ctx.fill();
-            ctx.strokeStyle = "rgba(255, 107, 0, 0.8)";
+            ctx.strokeStyle = "#ffffff";
             ctx.lineWidth = 1;
             ctx.stroke();
           } else {
             ctx.beginPath();
-            ctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(255, 107, 0, 0.25)";
+            ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 107, 0, 0.4)";
             ctx.fill();
           }
         });
@@ -370,20 +337,19 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         trace.packets.forEach((pkt) => {
           pkt.distance = (pkt.distance + pkt.speed * dt) % trace.totalLength;
 
-          // Compute packet head position
           const head = getPointAlongPath(pts, pkt.distance);
           const tailDist = Math.max(0, pkt.distance - pkt.length);
           const tail = getPointAlongPath(pts, tailDist);
 
-          // Draw energy packet beam
+          // Energy packet laser line
           const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
           grad.addColorStop(0, "rgba(255, 107, 0, 0)");
-          grad.addColorStop(0.7, pkt.color);
+          grad.addColorStop(0.6, pkt.color);
           grad.addColorStop(1, "#ffffff");
 
           ctx.beginPath();
           ctx.strokeStyle = grad;
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 3;
           ctx.lineCap = "round";
           ctx.moveTo(tail.x, tail.y);
           ctx.lineTo(head.x, head.y);
@@ -391,10 +357,10 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
 
           // Packet head glow
           ctx.beginPath();
-          ctx.arc(head.x, head.y, 2.5, 0, Math.PI * 2);
+          ctx.arc(head.x, head.y, 3, 0, Math.PI * 2);
           ctx.fillStyle = "#ffffff";
           ctx.shadowColor = "#ff6b00";
-          ctx.shadowBlur = 8;
+          ctx.shadowBlur = 10;
           ctx.fill();
           ctx.shadowBlur = 0;
         });
@@ -402,7 +368,7 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
       ctx.restore();
 
       // =======================================================================
-      // C. AUTONOMOUS 360° LIDAR RADAR SCANNER & TARGET DETECTION
+      // C. AUTONOMOUS 360° LIDAR RADAR SCANNER
       // =======================================================================
       ctx.save();
       radarAngle = (radarAngle + radarSpeed * dt) % (Math.PI * 2);
@@ -414,9 +380,9 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         ctx.beginPath();
         ctx.arc(radarCenterX, radarCenterY, r, 0, Math.PI * 2);
         ctx.strokeStyle = idx === ringSteps.length - 1
-          ? "rgba(255, 107, 0, 0.25)"
-          : "rgba(255, 107, 0, 0.1)";
-        ctx.lineWidth = idx === ringSteps.length - 1 ? 1.2 : 0.8;
+          ? "rgba(255, 107, 0, 0.45)"
+          : "rgba(255, 107, 0, 0.22)";
+        ctx.lineWidth = idx === ringSteps.length - 1 ? 1.4 : 0.9;
         if (idx % 2 === 1) {
           ctx.setLineDash([4, 6]);
         } else {
@@ -428,12 +394,10 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
 
       // Tactical Crosshairs
       ctx.beginPath();
-      ctx.strokeStyle = "rgba(255, 107, 0, 0.14)";
-      ctx.lineWidth = 0.8;
-      // Horizontal
+      ctx.strokeStyle = "rgba(255, 107, 0, 0.3)";
+      ctx.lineWidth = 1;
       ctx.moveTo(radarCenterX - radarRadius * 1.08, radarCenterY);
       ctx.lineTo(radarCenterX + radarRadius * 1.08, radarCenterY);
-      // Vertical
       ctx.moveTo(radarCenterX, radarCenterY - radarRadius * 1.08);
       ctx.lineTo(radarCenterX, radarCenterY + radarRadius * 1.08);
       ctx.stroke();
@@ -441,19 +405,19 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
       // Cardinal Bearing Degree Ticks
       const cardinalAngles = [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5];
       const cardinalLabels = ["090°", "180°", "270°", "000° [N]"];
-      ctx.font = "9px ui-monospace, SFMono-Regular, Menlo, monospace";
-      ctx.fillStyle = "rgba(255, 122, 26, 0.55)";
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = "rgba(255, 140, 26, 0.85)";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
       cardinalAngles.forEach((ang, idx) => {
-        const tx = radarCenterX + Math.cos(ang) * (radarRadius + 14);
-        const ty = radarCenterY + Math.sin(ang) * (radarRadius + 14);
+        const tx = radarCenterX + Math.cos(ang) * (radarRadius + 16);
+        const ty = radarCenterY + Math.sin(ang) * (radarRadius + 16);
         ctx.fillText(cardinalLabels[idx], tx, ty);
       });
 
       // 360° Radar Rotating Sweep Cone
-      const sweepArc = 0.55; // radians of gradient trail
+      const sweepArc = 0.55;
       const sweepGrad = ctx.createRadialGradient(
         radarCenterX,
         radarCenterY,
@@ -462,8 +426,8 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         radarCenterY,
         radarRadius
       );
-      sweepGrad.addColorStop(0, "rgba(255, 107, 0, 0.22)");
-      sweepGrad.addColorStop(1, "rgba(255, 107, 0, 0.02)");
+      sweepGrad.addColorStop(0, "rgba(255, 107, 0, 0.35)");
+      sweepGrad.addColorStop(1, "rgba(255, 107, 0, 0.04)");
 
       ctx.beginPath();
       ctx.moveTo(radarCenterX, radarCenterY);
@@ -485,22 +449,22 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
 
       ctx.beginPath();
       const beamGrad = ctx.createLinearGradient(radarCenterX, radarCenterY, beamX, beamY);
-      beamGrad.addColorStop(0, "rgba(255, 255, 255, 0.85)");
-      beamGrad.addColorStop(0.3, "rgba(255, 122, 26, 0.75)");
-      beamGrad.addColorStop(1, "rgba(255, 107, 0, 0.1)");
+      beamGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+      beamGrad.addColorStop(0.3, "rgba(255, 140, 26, 0.9)");
+      beamGrad.addColorStop(1, "rgba(255, 107, 0, 0.2)");
 
       ctx.strokeStyle = beamGrad;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 2;
       ctx.moveTo(radarCenterX, radarCenterY);
       ctx.lineTo(beamX, beamY);
       ctx.stroke();
 
-      // Central Hub Glowing Node
+      // Central Hub Node
       ctx.beginPath();
-      ctx.arc(radarCenterX, radarCenterY, 4, 0, Math.PI * 2);
-      ctx.fillStyle = "#ff6b00";
+      ctx.arc(radarCenterX, radarCenterY, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
       ctx.shadowColor = "#ff6b00";
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = 14;
       ctx.fill();
       ctx.shadowBlur = 0;
 
@@ -509,50 +473,45 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         const tx = radarCenterX + Math.cos(target.angle) * (radarRadius * target.distanceRatio);
         const ty = radarCenterY + Math.sin(target.angle) * (radarRadius * target.distanceRatio);
 
-        // Check if radar beam just crossed this target
         const angleDiff = ((radarAngle - target.angle + Math.PI * 2) % (Math.PI * 2));
-        if (angleDiff >= 0 && angleDiff < 0.12) {
+        if (angleDiff >= 0 && angleDiff < 0.14) {
           target.pingAlpha = 1.0;
         } else {
           target.pingAlpha = Math.max(0, target.pingAlpha - dt * 0.7);
         }
 
-        // Draw Target Beacon
-        const baseAlpha = 0.25 + target.pingAlpha * 0.75;
+        const baseAlpha = 0.4 + target.pingAlpha * 0.6;
         ctx.beginPath();
-        ctx.arc(tx, ty, 2.5, 0, Math.PI * 2);
+        ctx.arc(tx, ty, 3.5, 0, Math.PI * 2);
         ctx.fillStyle = target.pingAlpha > 0.4
           ? `rgba(255, 255, 255, ${baseAlpha})`
           : `rgba(255, 122, 26, ${baseAlpha})`;
         ctx.fill();
 
-        // Expanding Ping Halo Wave
         if (target.pingAlpha > 0.05) {
-          const waveRadius = 4 + (1 - target.pingAlpha) * 22;
+          const waveRadius = 4 + (1 - target.pingAlpha) * 26;
           ctx.beginPath();
           ctx.arc(tx, ty, waveRadius, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(255, 107, 0, ${target.pingAlpha * 0.65})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(255, 107, 0, ${target.pingAlpha * 0.85})`;
+          ctx.lineWidth = 1.2;
           ctx.stroke();
 
-          // Target Label on Ping
-          ctx.font = "8px ui-monospace, SFMono-Regular, Menlo, monospace";
-          ctx.fillStyle = `rgba(255, 170, 64, ${target.pingAlpha * 0.85})`;
+          ctx.font = "9px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.fillStyle = `rgba(255, 180, 64, ${target.pingAlpha})`;
           ctx.textAlign = "left";
-          ctx.fillText(`+ ${target.label}`, tx + 8, ty - 4);
+          ctx.fillText(`+ ${target.label}`, tx + 9, ty - 4);
         }
       });
       ctx.restore();
 
       // =======================================================================
-      // D. INTERACTIVE MOUSE TARGETING RETICLE & MAGNETIC NODE
+      // D. INTERACTIVE MOUSE TARGETING RETICLE
       // =======================================================================
       if (mouse.x > 0 && mouse.y > 0 && mouse.x < width && mouse.y < height) {
         ctx.save();
-        const reticleRadius = 18;
+        const reticleRadius = 20;
 
-        // Subtle crosshair around cursor
-        ctx.strokeStyle = "rgba(255, 122, 26, 0.45)";
+        ctx.strokeStyle = "rgba(255, 140, 26, 0.7)";
         ctx.lineWidth = 1;
         ctx.setLineDash([3, 4]);
         ctx.beginPath();
@@ -560,10 +519,10 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Tactical Corner Brackets around cursor
-        const brk = 6;
-        ctx.strokeStyle = "rgba(255, 107, 0, 0.75)";
-        ctx.lineWidth = 1.2;
+        // Tactical Corner Brackets
+        const brk = 7;
+        ctx.strokeStyle = "#ff6b00";
+        ctx.lineWidth = 1.5;
 
         // Top-Left
         ctx.beginPath();
@@ -580,39 +539,34 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
         ctx.stroke();
 
         // Cursor coordinates readout
-        ctx.font = "8px ui-monospace, SFMono-Regular, Menlo, monospace";
-        ctx.fillStyle = "rgba(255, 170, 64, 0.65)";
+        ctx.font = "9px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillStyle = "rgba(255, 180, 64, 0.85)";
         ctx.textAlign = "left";
         ctx.fillText(
           `X:${Math.round(mouse.x)} Y:${Math.round(mouse.y)} [AIM_LOCK]`,
-          mouse.x + reticleRadius + 6,
+          mouse.x + reticleRadius + 7,
           mouse.y + 4
         );
         ctx.restore();
       }
 
       // =======================================================================
-      // E. AUTHENTIC ROST TELEMETRY HUD LABELS
+      // E. ROST TELEMETRY HUD LABELS (TOP RIGHT)
       // =======================================================================
       ctx.save();
-      ctx.font = "9px ui-monospace, SFMono-Regular, Menlo, monospace";
-      ctx.fillStyle = "rgba(255, 122, 26, 0.35)";
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = "rgba(255, 140, 26, 0.65)";
 
-      // Top Right Telemetry
       if (!isMobile) {
         ctx.textAlign = "right";
         ctx.fillText("FACULTY OF TECHNOLOGY // RAJARATA UNIVERSITY", width - 24, 28);
-        ctx.fillText("AUTONOMOUS SLAM TELEMETRY [ACTIVE]", width - 24, 42);
-        ctx.fillText("GPS COORDS: 08°21'22\"N  80°30'15\"E", width - 24, 56);
+        ctx.fillText("AUTONOMOUS SLAM TELEMETRY [ACTIVE]", width - 24, 44);
+        ctx.fillText("GPS COORDS: 08°21'22\"N  80°30'15\"E", width - 24, 60);
       }
-
       ctx.restore();
 
       animationFrameId = requestAnimationFrame(render);
     };
-
-    lastTime = performance.now();
-    render(lastTime);
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
@@ -627,9 +581,11 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
+    lastTime = performance.now();
+    render(lastTime);
+
     return () => {
       cancelAnimationFrame(animationFrameId);
-      observer.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseout", handleMouseLeave);
@@ -640,22 +596,22 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
 
   return (
     <div
-      className={`pointer-events-none absolute inset-0 w-full h-full overflow-hidden select-none ${className}`}
+      className={`fixed inset-0 w-full h-full pointer-events-none overflow-hidden select-none z-0 ${className}`}
       aria-hidden="true"
     >
-      {/* Deep Obsidian Canvas Background Gradient */}
-      <div className="absolute inset-0 bg-[#070707] z-0" />
+      {/* Deep Obsidian Canvas Base */}
+      <div className="absolute inset-0 bg-[#070707] -z-10" />
 
-      {/* Ambient Radial Glowing Orbs for Depth */}
-      <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[700px] h-[550px] sm:h-[700px] bg-[radial-gradient(circle,rgba(255,107,0,0.12)_0%,rgba(204,85,0,0.03)_50%,transparent_75%)] rounded-full blur-2xl pointer-events-none z-0" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[480px] sm:w-[620px] h-[480px] sm:h-[620px] bg-[radial-gradient(circle,rgba(255,122,26,0.08)_0%,transparent_65%)] rounded-full blur-2xl pointer-events-none z-0" />
+      {/* Ambient Radial Glowing Orbs */}
+      <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(255,107,0,0.18)_0%,rgba(204,85,0,0.05)_50%,transparent_75%)] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-[radial-gradient(circle,rgba(255,122,26,0.14)_0%,transparent_65%)] rounded-full blur-3xl pointer-events-none" />
 
       {/* Cybernetic Dot Matrix Grid */}
       <div
-        className="absolute inset-0 opacity-12 mix-blend-screen pointer-events-none z-0"
+        className="absolute inset-0 opacity-20 mix-blend-screen pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(255, 122, 26, 0.3) 1px, transparent 1px)",
+            "radial-gradient(rgba(255, 122, 26, 0.4) 1.5px, transparent 1.5px)",
           backgroundSize: "28px 28px",
         }}
       />
@@ -663,13 +619,13 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
       {/* High-Performance Canvas Animation Layer */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full z-10"
+        className="absolute inset-0 w-full h-full"
         style={{ transform: "translateZ(0)", willChange: "transform" }}
       />
 
-      {/* Directional Vignette Gradient to ensure 100% Text Readability */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#070707]/95 via-[#070707]/75 to-[#070707]/35 z-20 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-[#070707]/60 z-20 pointer-events-none" />
+      {/* Soft directional gradient for readability without killing background */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#070707]/85 via-[#070707]/35 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#070707]/90 via-transparent to-[#070707]/40 pointer-events-none" />
     </div>
   );
 }

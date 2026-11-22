@@ -174,6 +174,22 @@ export default function HomePage() {
           </ScrollReveal>
         </div>
 
+        {/* Hero Mech Visual on the right side with scanning laser */}
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-full md:w-1/2 h-full pointer-events-none flex items-center justify-end pr-0 lg:pr-8 opacity-80 z-[5]">
+          <div className="relative w-[280px] sm:w-[400px] md:w-[500px] lg:w-[600px] aspect-square">
+            <Image
+              src="/images/rost-loader-frame.webp"
+              alt="ROST Autonomous Robotics Platform"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-contain object-right drop-shadow-[0_0_50px_rgba(255,107,0,0.35)] select-none"
+            />
+            {/* Animated Laser Scanline */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff6b00]/25 to-transparent h-20 animate-laser-sweep pointer-events-none" />
+          </div>
+        </div>
+
         {/* Scroll To Initialize Trigger */}
         <div className="absolute bottom-6 left-4 sm:left-8 lg:left-16 flex flex-col items-start gap-2 z-10">
           <button
