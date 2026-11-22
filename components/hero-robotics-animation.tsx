@@ -614,9 +614,23 @@ export function HeroRoboticsAnimation({ className = "" }: { className?: string }
     lastTime = performance.now();
     render(lastTime);
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        isVisible = false;
+        cancelAnimationFrame(animationFrameId);
+      } else {
+        isVisible = true;
+        cancelAnimationFrame(animationFrameId);
+        lastTime = performance.now();
+        render(lastTime);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
       cancelAnimationFrame(animationFrameId);
       observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseout", handleMouseLeave);
       window.removeEventListener("resize", handleResize);

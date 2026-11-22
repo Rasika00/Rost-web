@@ -128,6 +128,9 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen bg-transparent">
+      {/* Full Home Page Persistent Interactive Robotics Background Animation */}
+      <HeroRoboticsAnimation className="fixed inset-0 z-0" />
+
       {/* =========================================================================
           TOPIC 01: HOME (HERO SECTION)
           ========================================================================= */}
@@ -136,9 +139,6 @@ export default function HomePage() {
         ref={heroSectionRef}
         className="relative h-screen h-[100dvh] w-full flex flex-col justify-center items-start text-left px-4 sm:px-8 lg:px-16 pt-20 sm:pt-24 pb-16 overflow-hidden"
       >
-        {/* High-Performance Robotics Autonomous & Circuit Background Animation */}
-        <HeroRoboticsAnimation className="z-0" />
-
         <div className="relative z-10 max-w-4xl w-full space-y-6">
           <ScrollReveal direction="down" duration={0.7}>
             {/* Giant Futuristic Headline */}
