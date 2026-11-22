@@ -93,7 +93,7 @@ export function BotDetailModal({ bot, onClose }: BotDetailModalProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-60" />
 
               <div className="absolute top-2 left-2 text-[10px] font-mono text-[#ff6b00] bg-[#080808]/80 px-2 py-0.5 rounded border border-[#ff6b00]/30 backdrop-blur-sm">
-                SYSTEM SPECS • {bot.specs.weight}
+                Project specifications • {bot.specs.weight}
               </div>
 
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-[#fafafa] bg-[#0d0d0d]/85 p-2 rounded-lg border border-[#262626] backdrop-blur-md">
@@ -101,12 +101,12 @@ export function BotDetailModal({ bot, onClose }: BotDetailModalProps) {
               </div>
             </div>
 
-            {/* Quick Live Telemetry Dashboard */}
+            {/* Project Specifications Summary */}
             <div className="md:col-span-5 flex flex-col justify-between space-y-3">
               <div className="p-4 rounded-xl bg-[#141414] border border-[#262626] space-y-3">
                 <div className="flex items-center gap-2 text-xs font-mono text-[#ff6b00] font-bold">
                   <Activity className="w-4 h-4" />
-                  <span>ONBOARD TELEMETRY</span>
+                  <span>Technical readings</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs font-mono">
@@ -170,7 +170,7 @@ export function BotDetailModal({ bot, onClose }: BotDetailModalProps) {
           {/* Full Narrative Overview */}
           <div className="space-y-2">
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#737373]">
-              ARCHITECTURAL OVERVIEW
+              Project overview
             </h4>
             <p className="text-sm font-sans text-[#a3a3a3] leading-relaxed">
               {bot.fullOverview}
@@ -180,7 +180,7 @@ export function BotDetailModal({ bot, onClose }: BotDetailModalProps) {
           {/* Detailed Engineering Specifications Table */}
           <div className="space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#737373]">
-              HARDWARE SUBSYSTEM SPECIFICATIONS
+              Hardware specifications
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
               <div className="p-3 rounded-lg bg-[#0d0d0d] border border-[#222222] space-y-1">

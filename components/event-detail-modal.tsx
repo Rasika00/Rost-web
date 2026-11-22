@@ -53,7 +53,7 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
     if (!teamName || !captainEmail) {
-      toast.error("ERROR: Participant Name and Email are required.");
+      toast.error("Please enter a participant name and email address.");
       return;
     }
 
@@ -62,8 +62,8 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
-      toast.success(`REGISTRATION_CONFIRMED: Participant "${teamName}" registered successfully.`, {
-        description: `Confirmation email dispatched to ${captainEmail}.`,
+      toast.success(`Registration received for ${teamName}.`, {
+        description: `A confirmation will be sent to ${captainEmail}.`,
       });
     }, 600);
   };
@@ -81,7 +81,7 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
         data-lenis-prevent="true"
         className="relative w-full max-w-3xl max-h-[90vh] flex flex-col bg-[#121212] border border-[#ff6b00]/40 rounded-2xl shadow-[0_0_50px_rgba(255,107,0,0.25)] overflow-hidden cursor-default overscroll-contain"
       >
-        {/* Header HUD Bar */}
+        {/* Event Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#262626] bg-[#0d0d0d] shrink-0">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-[#171717] border border-[#ff6b00]/30 text-[#ff6b00]">
@@ -173,7 +173,7 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
             {/* Full Narrative Overview */}
             <div className="space-y-2">
               <h4 className="text-xs font-mono uppercase tracking-wider text-[#737373]">
-                {"EVENT DETAILS & OVERVIEW"}
+                {"Event details"}
               </h4>
               <p className="text-sm font-sans text-[#a3a3a3] leading-relaxed whitespace-pre-line">
                 {event.fullOverview}
@@ -190,7 +190,7 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
                   </div>
                   {event.slotsRemaining ? (
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1c1c1c] text-[#22c55e] border border-[#22c55e]/30">
-                      {event.slotsRemaining} SLOTS REMAINING
+                      {event.slotsRemaining} places remaining
                     </span>
                   ) : null}
                 </div>
@@ -199,9 +199,9 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
                   <div className="p-4 rounded-lg bg-[#0e2a14] border border-[#22c55e]/40 text-xs font-mono text-[#22c55e] flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 shrink-0" />
                     <div>
-                      <div className="font-bold">REGISTRATION RECEIVED</div>
+                      <div className="font-bold">Registration received</div>
                       <div className="text-[11px] text-[#86efac]">
-                        Your participation has been queued for verification.
+                        Your registration has been received and is awaiting confirmation.
                       </div>
                     </div>
                   </div>
@@ -224,7 +224,7 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
                         <input
                           type="email"
                           required
-                          placeholder="student@tec.rjt.ac.lk"
+                          placeholder="student@example.com"
                           value={captainEmail}
                           onChange={(e) => setCaptainEmail(e.target.value)}
                           className="w-full px-3 py-2 rounded-lg bg-[#0d0d0d] border border-[#262626] text-[#fafafa] focus:border-[#ff6b00] focus:outline-none"

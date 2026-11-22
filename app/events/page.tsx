@@ -38,11 +38,11 @@ function EventsContent() {
         <ScrollReveal direction="down" duration={0.65}>
           <div className="space-y-4 text-center max-w-3xl mx-auto">
             <h1 className="text-3xl sm:text-5xl font-mono font-black uppercase text-[#fafafa]">
-              Society Events & Workshops
+              Events and Workshops
             </h1>
 
             <p className="text-sm sm:text-base text-[#a3a3a3] font-sans leading-relaxed">
-              Explore hands-on microcontroller bootcamps, IoT engineering workshops, annual hackathons, and competitive robotics challenges conducted by the Robotic Society of Technology (ROST).
+              Explore ROST workshops and learning sessions on robotics, microcontrollers, embedded systems, and IoT.
             </p>
           </div>
         </ScrollReveal>

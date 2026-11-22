@@ -9,7 +9,7 @@ import {
   ExternalLink,
   CheckCircle2,
 } from "lucide-react";
-import { GithubIcon } from "@/components/icons";
+import { FacebookIcon, LinkedinIcon } from "@/components/icons";
 import { toast } from "sonner";
 import { SITE_CONFIG } from "@/data/site-data";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -61,8 +61,7 @@ function ContactContent() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#a3a3a3] font-sans leading-relaxed">
-              Apply to join our hardware engineering squad, propose corporate component sponsorships,
-              or collaborate on upcoming robotics workshops.
+              Contact ROST to ask about membership, sponsorship, events, or collaboration.
             </p>
           </div>
         </ScrollReveal>
@@ -74,10 +73,10 @@ function ContactContent() {
             <div className="rounded-2xl bg-[#141414]/75 backdrop-blur-xl border border-white/10 p-6 sm:p-8 space-y-6 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
               <div className="space-y-1">
                 <h2 className="text-lg font-mono font-bold text-[#fafafa] uppercase">
-                  Send a Message
+                  Send a message
                 </h2>
                 <p className="text-xs text-[#a3a3a3]">
-                  Our executive team typically responds within 24 operational hours.
+                  Our committee will respond as soon as possible.
                 </p>
               </div>
 
@@ -85,10 +84,10 @@ function ContactContent() {
                 <div className="p-6 rounded-xl bg-[#0e2a14] border border-[#22c55e]/40 text-xs font-mono text-[#22c55e] space-y-3">
                   <div className="flex items-center gap-2 text-base font-bold">
                     <CheckCircle2 className="w-5 h-5" />
-                    <span>MESSAGE TRANSMITTED</span>
+                    <span>Message sent</span>
                   </div>
                   <p className="text-xs text-[#86efac]">
-                    Your message has been securely delivered to our executive board.
+                    Your message has been sent to the ROST committee.
                   </p>
                   <button
                     onClick={() => setIsSent(false)}
@@ -107,7 +106,7 @@ function ContactContent() {
                       <input
                         type="text"
                         required
-                        placeholder="e.g. Alex Mercer"
+                        placeholder="Full name"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00]"
@@ -121,7 +120,7 @@ function ContactContent() {
                       <input
                         type="email"
                         required
-                        placeholder="alex@institution.edu"
+                        placeholder="name@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00]"
@@ -139,10 +138,10 @@ function ContactContent() {
                         onChange={(e) => setCategory(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-[#fafafa] focus:outline-none focus:border-[#ff6b00]"
                       >
-                        <option value="Recruitment">Student Membership & Tryouts</option>
-                        <option value="Sponsorship">Corporate / Hardware Sponsorship</option>
-                        <option value="Competition Inquiry">Competitions, Hackathons & Workshops</option>
-                        <option value="Research Collaboration">Academic Research Collaboration</option>
+                        <option value="Recruitment">Student membership</option>
+                        <option value="Sponsorship">Sponsorship</option>
+                        <option value="Competition Inquiry">Events and workshops</option>
+                        <option value="Research Collaboration">Research collaboration</option>
                       </select>
                     </div>
 
@@ -152,7 +151,7 @@ function ContactContent() {
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Robotics Lab Collaboration"
+                        placeholder="Inquiry subject"
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00]"
@@ -167,7 +166,7 @@ function ContactContent() {
                     <textarea
                       rows={5}
                       required
-                      placeholder="Provide details about your inquiry, background, or partnership objectives..."
+                      placeholder="Tell us how you would like to work with ROST."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00]"
@@ -189,11 +188,9 @@ function ContactContent() {
 
           {/* Quick-Connect Panels */}
           <ScrollReveal direction="up" delay={120} duration={0.6} className="lg:col-span-5 space-y-4">
-            {/* Discord Community */}
+            {/* Email contact */}
             <a
-              href={SITE_CONFIG.socials.discord}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${SITE_CONFIG.socials.email}`}
               className="p-5 rounded-2xl bg-[#141414]/75 backdrop-blur-xl border border-white/10 hover:border-[#ff6b00]/60 transition-all flex items-start gap-4 group cursor-pointer block hover:-translate-y-0.5"
             >
               <div className="p-3 rounded-xl bg-[#171717] border border-[#262626] text-[#ff6b00] group-hover:scale-110 transition-transform">
@@ -202,12 +199,12 @@ function ContactContent() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-sm font-bold text-[#fafafa] group-hover:text-[#ff6b00] transition-colors">
-                    Discord Community Server
+                    Email ROST
                   </span>
                   <ExternalLink className="w-3.5 h-3.5 text-[#737373]" />
                 </div>
                 <p className="text-xs text-[#a3a3a3]">
-                  Join 1,200+ roboticists discussing FreeRTOS, CNC machining, and robotics project showcases.
+                  {SITE_CONFIG.socials.email}
                 </p>
               </div>
             </a>
@@ -220,7 +217,7 @@ function ContactContent() {
                 </div>
                 <div>
                   <h3 className="font-mono text-sm font-bold text-[#fafafa]">
-                    Physical Robotics & IoT Prototyping Lab
+                    Robotics and IoT Laboratory
                   </h3>
                   <div className="text-[10px] font-mono text-[#ff7a1a]">
                     FACULTY OF TECHNOLOGY • ROOM 104-B
@@ -234,25 +231,47 @@ function ContactContent() {
               </p>
             </div>
 
-            {/* GitHub Organization */}
+            {/* LinkedIn profile */}
             <a
-              href={SITE_CONFIG.socials.github}
+              href={SITE_CONFIG.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="p-5 rounded-2xl bg-[#141414]/75 backdrop-blur-xl border border-white/10 hover:border-[#ff6b00]/60 transition-all flex items-start gap-4 group cursor-pointer block hover:-translate-y-0.5"
             >
               <div className="p-3 rounded-xl bg-[#171717] border border-[#262626] text-[#ff6b00] group-hover:scale-110 transition-transform">
-                <GithubIcon className="w-5 h-5" />
+                <LinkedinIcon className="w-5 h-5" />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-sm font-bold text-[#fafafa] group-hover:text-[#ff6b00] transition-colors">
-                    GitHub Open Source Firmware
+                    ROST on LinkedIn
                   </span>
                   <ExternalLink className="w-3.5 h-3.5 text-[#737373]" />
                 </div>
                 <p className="text-xs text-[#a3a3a3]">
-                  Explore our ROS2 Humble packages, STM32 FOC motor controllers, and KiCAD board layouts.
+                  Follow ROST news, workshops, and society activities.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href={SITE_CONFIG.socials.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-5 rounded-2xl bg-[#141414]/75 backdrop-blur-xl border border-white/10 hover:border-[#ff6b00]/60 transition-all flex items-start gap-4 group cursor-pointer block hover:-translate-y-0.5"
+            >
+              <div className="p-3 rounded-xl bg-[#171717] border border-[#262626] text-[#ff6b00] group-hover:scale-110 transition-transform">
+                <FacebookIcon className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-sm font-bold text-[#fafafa] group-hover:text-[#ff6b00] transition-colors">
+                    ROST on Facebook
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#737373]" />
+                </div>
+                <p className="text-xs text-[#a3a3a3]">
+                  Follow ROST updates and event announcements.
                 </p>
               </div>
             </a>

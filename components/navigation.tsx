@@ -70,6 +70,11 @@ export function Navigation() {
   }, [pathname]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
+    if (item.href === "/projects") {
+      setMobileOpen(false);
+      return;
+    }
+
     if (pathname === "/") {
       e.preventDefault();
       setMobileOpen(false);
@@ -229,7 +234,7 @@ export function Navigation() {
                 />
               </div>
               <span className="text-xs font-mono text-[#737373] tracking-widest uppercase">
-                NAVIGATION
+                MAIN MENU
               </span>
             </div>
 
@@ -276,12 +281,12 @@ export function Navigation() {
               className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#141414] border border-[#262626] text-xs font-mono text-[#fafafa] hover:border-[#ff6b00]"
             >
               <Bot className="w-4 h-4 text-[#ff6b00]" />
-              <span>Bot Fleet</span>
+              <span>Our Projects</span>
             </Link>
 
             <div className="flex items-center justify-between text-[11px] font-mono text-[#737373] px-1">
               <span>{SITE_CONFIG.affiliation.faculty}</span>
-              <span className="text-[#ff6b00]">ROST-RTOS v4.2</span>
+              <span className="text-[#ff6b00]">ROST Robotics Society</span>
             </div>
           </div>
         </div>

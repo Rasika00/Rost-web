@@ -133,12 +133,12 @@ export default function Loading() {
 
         <div className="flex items-center gap-2 font-mono">
           <span className="text-xs sm:text-sm tracking-[0.25em] font-extrabold text-[#ffffff] drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
-            INITIALIZING...
+            Loading ROST
           </span>
         </div>
 
         <p className="text-[10px] sm:text-[11px] font-mono text-[#737373] tracking-[0.2em] uppercase pt-1 text-center">
-          CONNECTING TO THE FUTURE OF TECHNOLOGY...
+          Welcome to the Robotic Society of Technology
         </p>
       </div>
     </div>

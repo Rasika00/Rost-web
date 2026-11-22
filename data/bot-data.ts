@@ -83,7 +83,7 @@ export interface Bot {
  *   },
  *   image: "/images/placeholder.png",
  *   cadPreview: "3D CAD / Schematic details",
- *   githubUrl: "https://github.com/rost-robotics",
+ *   githubUrl: "",
  *   telemetry: {
  *     batteryVoltage: "N/A",
  *     operatingCurrent: "N/A",

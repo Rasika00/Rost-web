@@ -4,7 +4,7 @@ export interface TeamMember {
   callsign: string;
   role: string;
   division: string;
-  tier: "Executive Directorate" | "Technical Directorate" | "Operations & Logistics" | "Faculty Advisory";
+  tier: "Executive Committee" | "Technical Committee" | "Operations" | "Faculty Advisory";
   term: string;
   bio: string;
   specialties: string[];
@@ -25,9 +25,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "PRES-01",
     role: "President",
     division: "Executive Leadership",
-    tier: "Executive Directorate",
+    tier: "Executive Committee",
     term: "2025–2026",
-    bio: "President of the Robotic Society of Technology (ROST), Faculty of Technology. Providing strategic governance, inter-faculty representation, and spearheading advanced robotics initiatives.",
+    bio: "President of ROST, responsible for society leadership, coordination with the Faculty, and support for the society's technical activities.",
     specialties: ["Executive Governance", "Robotics System Architecture", "Institutional Partnerships", "Strategic Operations"],
     responsibilities: [
       "Presides over all society assemblies, executive meetings, and strategic roadmaps",
@@ -38,7 +38,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Tuesdays & Thursdays 16:00 - 18:00 (ROST Lab)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664099/0ec60a16-4799-47b7-a1c8-5983fcd23318.webp",
     socials: {
-      email: "president@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -47,9 +47,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "VP-02",
     role: "Vice President",
     division: "Executive Leadership",
-    tier: "Executive Directorate",
+    tier: "Executive Committee",
     term: "2025–2026",
-    bio: "Vice President of ROST. Overseeing operational execution, inter-batch technical mobilization, and national robotics symposium participation.",
+    bio: "Vice President of ROST, supporting committee coordination, event delivery, student participation, and project activity.",
     specialties: ["Operations Management", "Event Execution", "Inter-Batch Mobilization", "Project Coordination"],
     responsibilities: [
       "Coordinates cross-functional committees across technical, media, and logistics divisions",
@@ -60,7 +60,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Mondays & Wednesdays 14:00 - 16:30 (ROST Lab)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664095/f5b109d3-aee2-4121-b46f-23ee5b5e074e.webp",
     socials: {
-      email: "vicepresident@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -69,9 +69,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "SEC-03",
     role: "Secretary",
     division: "Executive Leadership",
-    tier: "Executive Directorate",
+    tier: "Executive Committee",
     term: "2025–2026",
-    bio: "Secretary of ROST. Leading official documentation, academic council correspondence, assembly archives, and institutional communications.",
+    bio: "Secretary of ROST, managing official records, meeting documentation, communication, and administrative coordination.",
     specialties: ["Official Documentation", "Minutes Governance", "Administrative Compliance", "Faculty Liaison"],
     responsibilities: [
       "Compiles and archives official minutes for all general assemblies and board meetings",
@@ -82,7 +82,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Mondays & Fridays 11:00 - 13:00 (Secretariat)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664097/39d36b6f-371c-482e-a07f-1461bee08490.webp",
     socials: {
-      email: "secretary@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -91,20 +91,20 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "ASEC-04",
     role: "Assistant Secretary",
     division: "Executive Leadership",
-    tier: "Executive Directorate",
+    tier: "Executive Committee",
     term: "2025–2026",
-    bio: "Assistant Secretary (Vice Secretary) of ROST. Assisting secretarial administration, membership registries, notice circulations, and internal communications.",
+    bio: "Assistant Secretary of ROST, supporting records, membership administration, notices, and internal communication.",
     specialties: ["Records Management", "Membership Tracking", "Assembly Coordination", "Internal Communications"],
     responsibilities: [
       "Assists the Secretary in drafting official reports, minutes, and circulars",
-      "Oversees member attendance registers, activity telemetry, and meeting records",
+      "Oversees member attendance registers, activity records, and meeting records",
       "Coordinates logistical administrative tasks for general student assemblies",
       "Supports cross-divisional document management and archive workflows",
     ],
     officeHours: "Tuesdays & Thursdays 13:00 - 15:00 (Secretariat)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664069/eaba5db9-26c7-40f6-bbf7-b50eb39ee2c0.webp",
     socials: {
-      email: "assistant.secretary@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -113,9 +113,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "ED-05",
     role: "Editor",
     division: "Editorial & Publications",
-    tier: "Executive Directorate",
+    tier: "Executive Committee",
     term: "2025–2026",
-    bio: "Chief Editor of ROST. Directing official society publications, technical articles, workshop recaps, newsletters, and written media standards.",
+    bio: "Chief Editor of ROST, overseeing society publications, technical articles, reports, and written communication.",
     specialties: ["Technical Writing", "Editorial Review", "Publications Management", "Documentation"],
     responsibilities: [
       "Heads the editorial committee for all official society publications and releases",
@@ -126,7 +126,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Wednesdays 14:00 - 17:00 (Editorial Suite)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664071/a38aa3c7-3f53-4045-a0d5-459ece9120fb.webp",
     socials: {
-      email: "editor@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -135,9 +135,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "JRED-06",
     role: "Junior Editor & Content Development Lead",
     division: "Editorial & Content",
-    tier: "Executive Directorate",
+    tier: "Executive Committee",
     term: "2025–2026",
-    bio: "Junior Editor and Content Development Team Lead of ROST. Managing technical content creation, learning guides, educational posts, and editorial drafts.",
+    bio: "Junior Editor and Content Development Lead, preparing educational materials, project profiles, and editorial content for ROST.",
     specialties: ["Content Development", "Educational Writing", "Research Summaries", "Editorial Support"],
     responsibilities: [
       "Develops structured technical tutorials and workshop educational materials",
@@ -148,7 +148,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Thursdays 15:00 - 17:30 (Content Lab)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664115/Gemini_Generated_Image_jmx8dyjmx8dyjmx8_1.jpg",
     socials: {
-      email: "content@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -157,9 +157,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "TRES-07",
     role: "Junior Treasurer",
     division: "Finance & Accounts",
-    tier: "Executive Directorate",
+    tier: "Executive Committee",
     term: "2025–2026",
-    bio: "Junior Treasurer of ROST. Managing society fiscal ledgers, workshop budget balances, procurement accounting, and cash flow governance.",
+    bio: "Junior Treasurer of ROST, supporting financial records, budgets, procurement, and expenditure reporting.",
     specialties: ["Financial Accounting", "Budget Auditing", "Procurement Ledgers", "Fiscal Compliance"],
     responsibilities: [
       "Manages financial allocations for workshops, hardware procurements, and event hosting",
@@ -170,7 +170,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Wednesdays & Fridays 14:00 - 16:30 (Treasury Bay)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664067/c8c24375-a8d7-4cf3-9fbf-aeaa4bd779e8.webp",
     socials: {
-      email: "treasurer@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -178,10 +178,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Dulara Abishek",
     callsign: "TECH-01",
     role: "Technical Team Lead",
-    division: "Technical Directorate",
-    tier: "Technical Directorate",
+    division: "Technical Committee",
+    tier: "Technical Committee",
     term: "2025–2026",
-    bio: "Technical Team Lead of ROST. Spearheading hands-on hardware prototyping, embedded microcontrollers, workshop lab sessions, and engineering mentorship.",
+    bio: "Technical Team Lead of ROST, coordinating hardware projects, embedded systems activities, workshops, and technical mentoring.",
     specialties: ["Embedded Systems", "Hardware Prototyping", "Microcontroller Labs", "Circuit Debugging"],
     responsibilities: [
       "Leads technical curriculum and circuit verification for ESP32 and Arduino workshops",
@@ -192,7 +192,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Mondays & Thursdays 15:00 - 18:00 (Hardware Lab)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664109/86fde931-2602-4817-9cb4-76fe605fc4e1.webp",
     socials: {
-      email: "technical@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -201,9 +201,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "WEB-01",
     role: "Web Development Team Lead",
     division: "Software & Web Systems",
-    tier: "Technical Directorate",
+    tier: "Technical Committee",
     term: "2025–2026",
-    bio: "Web Development Team Lead of ROST. Architecting official web platforms, interactive digital systems, cloud telemetry, and responsive society portals.",
+    bio: "Web Development Team Lead of ROST, responsible for the society website, digital tools, and web project coordination.",
     specialties: ["Next.js & React", "TypeScript Full-Stack", "Web Architecture", "UI/UX Engineering"],
     responsibilities: [
       "Architects and maintains the official ROST web presence and interactive dashboards",
@@ -214,7 +214,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Tuesdays & Fridays 15:00 - 18:00 (Dev Lab)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664066/ae3c0d8d-074d-44bd-90a2-b5fb1390a0b5.webp",
     socials: {
-      email: "web@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -223,12 +223,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "DESIGN-01",
     role: "Graphic Design Team Lead",
     division: "Creative Media & Design",
-    tier: "Technical Directorate",
+    tier: "Technical Committee",
     term: "2025–2026",
-    bio: "Graphic Design Team Lead of ROST. Crafting visual identities, workshop flyers, official promotional banners, and futuristic brand aesthetics.",
+    bio: "Graphic Design Team Lead of ROST, developing posters, event materials, and consistent visual communication.",
     specialties: ["Visual Design", "Event Branding", "Flyer Typography", "Digital Illustration"],
     responsibilities: [
-      "Creates high-impact promotional posters, flyers, and digital marketing banners",
+      "Creates clear promotional posters, flyers, and digital event materials",
       "Maintains brand consistency, color typography, and visual assets across all channels",
       "Produces print materials for technical exhibitions and symposium agendas",
       "Collaborates with social media leads for engaging graphical announcements",
@@ -236,7 +236,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Mondays 14:00 - 17:00 (Media Studio)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664115/Gemini_Generated_Image_jmx8dyjmx8dyjmx8_1.jpg",
     socials: {
-      email: "design@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -245,12 +245,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "MEDIA-01",
     role: "Video Editing Team Lead",
     division: "Multimedia Production",
-    tier: "Technical Directorate",
+    tier: "Technical Committee",
     term: "2025–2026",
-    bio: "Video Editing Team Lead of ROST. Producing promotional teasers, workshop recap reels, cinematic project features, and event documentaries.",
+    bio: "Video Editing Team Lead of ROST, producing event highlights, project videos, and society media.",
     specialties: ["Video Production", "Motion Graphics", "Cinematic Color Grading", "Audio Mastering"],
     responsibilities: [
-      "Edits cinematic event recap videos, workshop highlights, and teaser trailers",
+      "Edits event recap videos, workshop highlights, and project features",
       "Produces high-energy motion graphics and visual transitions for screen displays",
       "Directs video capture and multi-camera footage management during live sessions",
       "Optimizes video formats for social channels, web embeds, and archive reels",
@@ -258,7 +258,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Thursdays 16:00 - 19:00 (Media Studio)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664020/a5d97830-e932-454f-81ea-15af36f7cfb6.webp",
     socials: {
-      email: "video@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -267,20 +267,20 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "PUB-01",
     role: "Publicity Team Lead",
     division: "Public Relations & Outreach",
-    tier: "Operations & Logistics",
+    tier: "Operations",
     term: "2025–2026",
-    bio: "Publicity Team Lead of ROST. Managing digital media channels, promotional campaigns, announcement distribution, and campus engagement.",
+    bio: "Publicity Team Lead of ROST, coordinating announcements, social media communication, and student outreach.",
     specialties: ["Public Relations", "Social Media Strategy", "Campus Outreach", "Engagement Metrics"],
     responsibilities: [
       "Coordinates publicity broadcasts across social channels, faculty boards, and groups",
       "Executes strategic event countdowns, announcement schedules, and engagement drives",
       "Interacts with student communities to answer inquiries and promote participation",
-      "Monitors outreach telemetry, audience engagement, and campaign analytics",
+      "Reviews public communication activity and student engagement",
     ],
     officeHours: "Tuesdays 12:00 - 15:00 (Outreach Office)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664013/d67f8088-f945-4956-b764-0a0e7d0da85a.webp",
     socials: {
-      email: "publicity@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -289,9 +289,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "MKT-01",
     role: "Marketing Team Lead",
     division: "Marketing & Sponsorship",
-    tier: "Operations & Logistics",
+    tier: "Operations",
     term: "2025–2026",
-    bio: "Marketing Team Lead of ROST. Directing brand positioning, corporate sponsorships, promotional outreach, and industry relations.",
+    bio: "Marketing Team Lead of ROST, supporting sponsorship opportunities, promotional planning, and external communication.",
     specialties: ["Corporate Sponsorships", "Strategic Marketing", "Industry Partnerships", "Brand Positioning"],
     responsibilities: [
       "Identifies and pitches corporate sponsorship opportunities for major society events",
@@ -302,7 +302,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Wednesdays 13:00 - 16:00 (Command Suite)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664015/8a154cfe-e914-4e54-bf29-17572fcd9503.webp",
     socials: {
-      email: "marketing@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -311,9 +311,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "PROG-01",
     role: "Program Committee Team Lead",
     division: "Event Coordination",
-    tier: "Operations & Logistics",
+    tier: "Operations",
     term: "2025–2026",
-    bio: "Program Committee Team Lead of ROST. Organizing event master timelines, speaker logistics, master of ceremony proceedings, and symposium itineraries.",
+    bio: "Program Committee Team Lead of ROST, coordinating event schedules, speakers, programme flow, and participant activities.",
     specialties: ["Event Itineraries", "Stage Coordination", "Speaker Management", "Program Flow"],
     responsibilities: [
       "Structures minute-by-minute itineraries for workshops, AGMs, and guest lectures",
@@ -324,7 +324,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Fridays 13:00 - 16:00 (Assembly Hall)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664013/45250415-82e8-4d3f-99f3-201f6e66e8c3.webp",
     socials: {
-      email: "program@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -332,10 +332,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Savindu",
     callsign: "LOG-01",
     role: "Logistics Team Lead",
-    division: "Operations & Logistics",
-    tier: "Operations & Logistics",
+    division: "Operations",
+    tier: "Operations",
     term: "2025–2026",
-    bio: "Logistics Team Lead of ROST. Managing venue setup, equipment procurement, hardware inventory, and on-ground operational flow.",
+    bio: "Logistics Team Lead of ROST, coordinating venues, equipment, inventory, and practical support for society activities.",
     specialties: ["Venue Management", "Equipment Logistics", "Inventory Auditing", "Event Support"],
     responsibilities: [
       "Secures venue reservations, laboratory access permissions, and seating arrangements",
@@ -346,7 +346,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Mondays & Wednesdays 15:00 - 18:00 (Logistics Depot)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664111/Gemini_Generated_Image_jmx8dyjmx8dyjmx8.jpg",
     socials: {
-      email: "logistics@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
   {
@@ -355,9 +355,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     callsign: "FIN-01",
     role: "Finance Team Lead",
     division: "Finance & Accounts",
-    tier: "Operations & Logistics",
+    tier: "Operations",
     term: "2025–2026",
-    bio: "Finance Team Lead of ROST. Managing society fund disbursements, financial auditing, procurement balancing, and fiscal governance.",
+    bio: "Finance Team Lead of ROST, supporting budget control, receipts, fund management, and financial recordkeeping.",
     specialties: ["Fiscal Governance", "Disbursement Auditing", "Receipt Verification", "Cost Optimization"],
     responsibilities: [
       "Works with the Junior Treasurer to disburse operational funds for team projects",
@@ -368,7 +368,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Tuesdays 14:00 - 17:00 (Finance Office)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664012/61fa73e3-db88-4cf2-9e2a-b25cf3fc1aef.webp",
     socials: {
-      email: "finance@rost.tech",
+      email: "rost@tec.rjt.ac.lk",
     },
   },
 ];

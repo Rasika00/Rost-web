@@ -16,11 +16,11 @@ export default function GalleryPage() {
         <ScrollReveal direction="down" duration={0.65}>
           <div className="space-y-4 text-center max-w-3xl mx-auto">
             <h1 className="text-3xl sm:text-5xl font-mono font-black uppercase text-[#fafafa]">
-              Event Albums & Memorable Moments
+              Event Gallery
             </h1>
 
             <p className="text-sm sm:text-base text-[#a3a3a3] font-sans leading-relaxed">
-              Capturing our most memorable moments, hands-on workshops, technical sessions, and community milestones at the Faculty of Technology, Rajarata University of Sri Lanka.
+              View photographs from ROST workshops, society activities, and events at the Faculty of Technology, Rajarata University of Sri Lanka.
             </p>
           </div>
         </ScrollReveal>
@@ -68,7 +68,7 @@ export default function GalleryPage() {
                   {/* Bottom Bar Info */}
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono">
                     <span className="px-2 py-0.5 rounded bg-[#080808]/85 backdrop-blur-sm border border-white/10 text-[10px] text-[#d4d4d4]">
-                      ROST MEMORIES
+                      ROST Gallery
                     </span>
                     <span className="text-[#ff7a1a] group-hover:translate-x-1 transition-transform font-bold flex items-center gap-1">
                       <span>View Album</span>

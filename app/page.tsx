@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Calendar,
   ChevronDown,
-  Cpu,
   ExternalLink,
   MapPin,
   MessageSquare,
@@ -18,19 +17,14 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
-import { GithubIcon } from "@/components/icons";
+import { FacebookIcon, LinkedinIcon } from "@/components/icons";
 import { SITE_CONFIG } from "@/data/site-data";
-import { BOT_FLEET, Bot } from "@/data/bot-data";
 import { ARENA_EVENTS, ArenaEvent } from "@/data/events-data";
 import { ROST_ALBUMS, RostAlbum } from "@/data/gallery-data";
 import { TEAM_MEMBERS } from "@/data/team-data";
 import { CONSTITUTION_DATA } from "@/data/constitution-data";
 import { ScrollReveal } from "@/components/scroll-reveal";
 
-const BotDetailModal = dynamic(
-  () => import("@/components/bot-detail-modal").then((mod) => mod.BotDetailModal),
-  { ssr: false }
-);
 const EventDetailModal = dynamic(
   () => import("@/components/event-detail-modal").then((mod) => mod.EventDetailModal),
   { ssr: false }
@@ -41,7 +35,6 @@ const AlbumDetailModal = dynamic(
 );
 
 export default function HomePage() {
-  const [selectedBot, setSelectedBot] = useState<Bot | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<ArenaEvent | null>(null);
   const [selectedAlbum, setSelectedAlbum] = useState<RostAlbum | null>(null);
   const [showAllBoard, setShowAllBoard] = useState(false);
@@ -66,7 +59,7 @@ export default function HomePage() {
   const handleContactSubmitOriginal = (event: React.FormEvent) => {
     event.preventDefault();
     if (!contactName || !contactEmail || !contactMessage) {
-      toast.error("TELEMETRY_INCOMPLETE: Please fill in all required fields.");
+      toast.error("Please complete all required fields before sending.");
       return;
     }
 
@@ -74,8 +67,8 @@ export default function HomePage() {
     window.setTimeout(() => {
       setIsSubmittingContact(false);
       setContactSent(true);
-      toast.success("Message transmitted successfully.", {
-        description: `Confirmation telemetry sent to ${contactEmail}`,
+      toast.success("Your message has been sent.", {
+        description: `A confirmation has been sent to ${contactEmail}`,
       });
       setContactName("");
       setContactEmail("");
@@ -109,17 +102,17 @@ export default function HomePage() {
             <div className="max-w-3xl">
               <div className="mb-5 flex items-center gap-3 font-mono text-[11px] font-bold tracking-[0.22em] text-[#ff7a1a] uppercase">
                 <span className="h-px w-10 bg-[#ff6b00]" />
-                Faculty of Technology / ROST
+                Faculty of Technology / Rajarata University of Sri Lanka
               </div>
 
               <h1 className="max-w-[820px] text-[clamp(2.7rem,7vw,5.8rem)] font-black leading-[0.94] tracking-[-0.055em] text-[#fafafa]">
-                Building the Future
-                <span className="block text-[#ff6b00]">Through Robotics</span>
+                Building practical solutions
+                <span className="block text-[#ff6b00]">through robotics</span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-base leading-7 text-[#d4d4d4] sm:text-lg sm:leading-8">
-                ROST brings students together to learn, build, and compete through hands-on robotics,
-                embedded systems, IoT, and real-world engineering.
+                ROST is a student-led community where ideas become working solutions through
+                robotics, embedded systems, IoT, and hands-on engineering.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -134,7 +127,7 @@ export default function HomePage() {
                   href="/contact"
                   className="rost-secondary-button inline-flex min-h-12 items-center justify-center rounded-lg px-6 text-sm font-bold"
                 >
-                  Join ROST
+                  Join the Society
                 </Link>
               </div>
             </div>
@@ -147,7 +140,7 @@ export default function HomePage() {
           className="absolute bottom-7 left-5 z-10 flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-[#a3a3a3] uppercase transition-colors hover:text-[#ff7a1a] sm:left-8 lg:left-16"
           aria-label="Scroll to About ROST"
         >
-          Discover ROST
+          Learn more about ROST
           <ChevronDown className="h-4 w-4 text-[#ff6b00]" />
         </button>
       </section>
@@ -158,11 +151,11 @@ export default function HomePage() {
             <div className="section-heading-grid">
               <div>
                 <p className="section-kicker">About ROST</p>
-                <h2>Engineering ideas into real-world systems.</h2>
+                <h2>Turning ideas into practical engineering solutions.</h2>
               </div>
               <p className="section-summary">
-                The Robotic Society of Technology is the official student robotics platform of the
-                Faculty of Technology, Rajarata University of Sri Lanka.
+                The Robotic Society of Technology is the official student robotics community of the
+                Faculty of Technology at Rajarata University of Sri Lanka.
               </p>
             </div>
           </ScrollReveal>
@@ -172,7 +165,7 @@ export default function HomePage() {
               <article className="premium-card mission-card h-full p-6 sm:p-8">
                 <div className="premium-card-icon"><Target className="h-5 w-5" /></div>
                 <p className="premium-card-label">Our Vision</p>
-                <h3>Competitors in robotics and artificial intelligence.</h3>
+                <h3>Developing skilled innovators in robotics and artificial intelligence.</h3>
                 <p>{CONSTITUTION_DATA.articles.article2.vision.lead}</p>
               </article>
             </ScrollReveal>
@@ -180,7 +173,7 @@ export default function HomePage() {
               <article className="premium-card mission-card h-full p-6 sm:p-8">
                 <div className="premium-card-icon"><Zap className="h-5 w-5" /></div>
                 <p className="premium-card-label">Our Mission</p>
-                <h3>Learning through mentor-led technical creation.</h3>
+                <h3>Learning through guided, hands-on technical work.</h3>
                 <p>{CONSTITUTION_DATA.articles.article2.mission.lead}</p>
               </article>
             </ScrollReveal>
@@ -188,64 +181,9 @@ export default function HomePage() {
 
           <div className="mt-6 flex justify-end">
             <Link href="/about" className="text-link">
-              Explore ROST Constitution & Objectives <ArrowRight className="h-4 w-4" />
+              Explore our constitution and objectives <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      <section id="projects" className="rost-section px-5 sm:px-8">
-        <div className="mx-auto max-w-6xl">
-          <ScrollReveal direction="down" duration={0.7}>
-            <div className="section-heading-grid">
-              <div>
-                <p className="section-kicker">Technical Work</p>
-                <h2>Featured projects</h2>
-              </div>
-              <Link href="/projects" className="text-link md:justify-self-end">
-                View all projects <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </ScrollReveal>
-
-          {BOT_FLEET.length > 0 ? (
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {BOT_FLEET.slice(0, 3).map((bot, index) => (
-                <ScrollReveal key={bot.id} delay={index * 100} className="h-full">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedBot(bot)}
-                    className="project-card group w-full text-left"
-                  >
-                    <div className="relative aspect-[16/11] overflow-hidden">
-                      <Image src={bot.image} alt={bot.name} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                    </div>
-                    <div className="p-5">
-                      <p className="project-meta">{bot.division}</p>
-                      <h3>{bot.name}</h3>
-                      <p>{bot.description}</p>
-                      <span className="project-link">View details <ArrowRight className="h-4 w-4" /></span>
-                    </div>
-                  </button>
-                </ScrollReveal>
-              ))}
-            </div>
-          ) : (
-            <ScrollReveal direction="up" duration={0.7}>
-              <div className="mt-10 grid min-h-[220px] place-items-center rounded-2xl border border-[#262626] bg-[#101010]/80 px-6 text-center">
-                <div className="max-w-xl">
-                  <Cpu className="mx-auto h-7 w-7 text-[#ff6b00]" />
-                  <h3 className="mt-4 font-mono text-xl font-bold text-[#fafafa]">Project registry</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#a3a3a3]">
-                    Explore ROST activities and technical platforms through the projects directory.
-                  </p>
-                  <Link href="/projects" className="rost-secondary-button mt-5 inline-flex min-h-11 items-center rounded-lg px-5 text-xs font-bold">
-                    Open Projects Directory
-                  </Link>
-                </div>
-              </div>
-            </ScrollReveal>
-          )}
         </div>
       </section>
 
@@ -255,10 +193,10 @@ export default function HomePage() {
             <div className="section-heading-grid">
               <div>
                 <p className="section-kicker">Activities</p>
-                <h2>Events & workshops</h2>
+                <h2>Events and workshops</h2>
               </div>
               <Link href="/events" className="text-link md:justify-self-end">
-                Explore all events <ArrowRight className="h-4 w-4" />
+                View all events <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </ScrollReveal>
@@ -288,11 +226,11 @@ export default function HomePage() {
           <ScrollReveal direction="down" duration={0.7}>
             <div className="section-heading-grid">
               <div>
-                <p className="section-kicker">Visual archive</p>
+                <p className="section-kicker">Our gallery</p>
                 <h2>Life at ROST</h2>
               </div>
               <Link href="/gallery" className="text-link md:justify-self-end">
-                View gallery <ArrowRight className="h-4 w-4" />
+                View the gallery <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </ScrollReveal>
@@ -320,10 +258,10 @@ export default function HomePage() {
             <div className="section-heading-grid">
               <div>
                 <p className="section-kicker">Leadership</p>
-                <h2>Executive board</h2>
+                <h2>Our executive committee</h2>
               </div>
               <Link href="/board" className="text-link md:justify-self-end">
-                Meet the full board <ArrowRight className="h-4 w-4" />
+                Meet the full committee <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </ScrollReveal>
@@ -347,7 +285,7 @@ export default function HomePage() {
           {TEAM_MEMBERS.length > 4 && (
             <div className="mt-7 flex justify-center">
               <button type="button" onClick={() => setShowAllBoard((value) => !value)} className="rost-secondary-button min-h-11 rounded-lg px-5 text-xs font-bold">
-                {showAllBoard ? "Show Featured Board" : "View Full Executive Board"}
+                {showAllBoard ? "Show featured members" : "View all committee members"}
               </button>
             </div>
           )}
@@ -397,16 +335,21 @@ export default function HomePage() {
             </div>
 
             <div className="contact-aside p-6 sm:p-9">
-              <p className="section-kicker">ROST Command</p>
+              <p className="section-kicker">Connect with ROST</p>
               <div className="mt-6 space-y-5">
-                <a href={SITE_CONFIG.socials.discord} target="_blank" rel="noopener noreferrer" className="contact-link">
+                <a href={`mailto:${SITE_CONFIG.socials.email}`} className="contact-link">
                   <MessageSquare className="h-5 w-5" />
-                  <span><strong>Discord</strong><small>Join the ROST community</small></span>
+                  <span><strong>Email ROST</strong><small>{SITE_CONFIG.socials.email}</small></span>
                   <ExternalLink className="ml-auto h-4 w-4" />
                 </a>
-                <a href={SITE_CONFIG.socials.github} target="_blank" rel="noopener noreferrer" className="contact-link">
-                  <GithubIcon className="h-5 w-5" />
-                  <span><strong>GitHub</strong><small>Explore open-source work</small></span>
+                <a href={SITE_CONFIG.socials.linkedin} target="_blank" rel="noopener noreferrer" className="contact-link">
+                  <LinkedinIcon className="h-5 w-5" />
+                  <span><strong>LinkedIn</strong><small>Follow ROST</small></span>
+                  <ExternalLink className="ml-auto h-4 w-4" />
+                </a>
+                <a href={SITE_CONFIG.socials.facebook} target="_blank" rel="noopener noreferrer" className="contact-link">
+                  <FacebookIcon className="h-5 w-5" />
+                  <span><strong>Facebook</strong><small>Follow ROST</small></span>
                   <ExternalLink className="ml-auto h-4 w-4" />
                 </a>
                 <div className="contact-link">
@@ -419,7 +362,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <BotDetailModal bot={selectedBot} onClose={() => setSelectedBot(null)} />
       <EventDetailModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />
       <AlbumDetailModal album={selectedAlbum} onClose={() => setSelectedAlbum(null)} />
     </div>

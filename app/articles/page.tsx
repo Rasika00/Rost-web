@@ -64,12 +64,11 @@ export default function ArticlesPage() {
         <ScrollReveal direction="down" duration={0.6}>
           <div className="space-y-4 text-center max-w-3xl mx-auto">
             <h1 className="text-3xl sm:text-5xl font-mono font-black uppercase text-[#fafafa]">
-              Research & Engineering Devlogs
+              Research and Engineering Articles
             </h1>
 
             <p className="text-sm sm:text-base text-[#a3a3a3] font-sans leading-relaxed">
-              In-depth engineering documentation authored by ROST leads: 50kHz FOC commutation math,
-              ROS 2 CycloneDDS tuning, KiCAD 4-layer PCB impedance routing, and factor-graph SLAM.
+              Technical articles and practical notes prepared by ROST members in robotics, software, and hardware.
             </p>
           </div>
         </ScrollReveal>
@@ -83,7 +82,7 @@ export default function ArticlesPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search research logs by topic, algorithm, author, or language..."
+                placeholder="Search articles by topic or author..."
                 className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#0d0d0d] border border-[#262626] text-xs font-mono text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00] focus:ring-1 focus:ring-[#ff6b00] transition-colors"
               />
             </div>

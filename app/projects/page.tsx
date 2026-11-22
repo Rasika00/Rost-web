@@ -66,12 +66,11 @@ function ProjectsContent() {
         <ScrollReveal direction="down" duration={0.65}>
           <div className="space-y-4 text-center max-w-3xl mx-auto">
             <h1 className="text-3xl sm:text-5xl font-mono font-black uppercase text-[#fafafa]">
-              Engineering & Robotics Projects
+              Engineering and Robotics Projects
             </h1>
 
             <p className="text-sm sm:text-base text-[#a3a3a3] font-sans leading-relaxed">
-              Explore innovative robotics, autonomous rovers, and embedded IoT systems engineered by ROST student teams
-              at the Faculty of Technology, Rajarata University of Sri Lanka.
+              Explore robotics, embedded systems, and IoT work undertaken by ROST members at the Faculty of Technology, Rajarata University of Sri Lanka.
             </p>
           </div>
         </ScrollReveal>
@@ -86,7 +85,7 @@ function ProjectsContent() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by project name, microcontroller, sensor (e.g. LiDAR, ESP32, STM32, Jetson)..."
+                placeholder="Search by project name, controller, or technology..."
                 className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#0d0d0d] border border-[#262626] text-xs font-mono text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00] focus:ring-1 focus:ring-[#ff6b00] transition-colors"
               />
             </div>
@@ -125,7 +124,7 @@ function ProjectsContent() {
           <span>
             {BOT_FLEET.length === 0 ? (
               <>
-                PROJECT SLOTS: <strong className="text-[#ff6b00]">6 EMPTY SLOTS READY TO FILL</strong>
+                PROJECTS: <strong className="text-[#ff6b00]">NO PROJECTS ADDED YET</strong>
               </>
             ) : (
               <>
@@ -133,10 +132,10 @@ function ProjectsContent() {
               </>
             )}
           </span>
-          <span>ROST-PROJECT-REGISTRY v2026.4</span>
+          <span>ROST projects</span>
         </div>
 
-        {/* Bot Fleet Grid */}
+        {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredBots.map((bot, idx) => (
             <ScrollReveal
@@ -244,7 +243,7 @@ function ProjectsContent() {
                       <Plus className="w-5 h-5" />
                     </div>
                     <span className="text-[11px] font-mono text-[#737373] uppercase tracking-wider">
-                      Project Image / CAD
+                      Project image or diagram
                     </span>
                   </div>
 
@@ -253,15 +252,15 @@ function ProjectsContent() {
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <h3 className="font-mono text-xl font-bold text-[#a3a3a3]">
-                          Project Slot 0{slot}
+                          Project 0{slot}
                         </h3>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1c1c1c] text-[#ff6b00] border border-[#ff6b00]/30 font-semibold">
-                          To Be Filled
+                          Coming soon
                         </span>
                       </div>
 
                       <p className="text-xs text-[#555555] font-sans leading-relaxed">
-                        Reserved for upcoming ROST robotics, IoT, or embedded systems project. Details will be populated here.
+                        Reserved for a future ROST robotics or technology project.
                       </p>
                     </div>
 
@@ -303,7 +302,7 @@ function ProjectsContent() {
         {/* Empty Search Result State (only when BOT_FLEET has items but filter finds 0) */}
         {BOT_FLEET.length > 0 && filteredBots.length === 0 && (
           <div className="p-12 text-center rounded-2xl bg-[#121212] border border-[#262626] space-y-3 font-mono">
-            <div className="text-[#ff6b00] text-xl font-bold">NO_PROJECTS_FOUND</div>
+            <div className="text-[#ff6b00] text-xl font-bold">No projects found</div>
             <p className="text-xs text-[#737373]">
               No engineering projects match query &ldquo;{searchQuery}&rdquo; under category &ldquo;{selectedDivision}&rdquo;.
             </p>

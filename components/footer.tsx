@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { GithubIcon, LinkedinIcon, DiscordIcon } from "@/components/icons";
+import { FacebookIcon, LinkedinIcon } from "@/components/icons";
 import { SITE_CONFIG } from "@/data/site-data";
 
 export function Footer() {
@@ -31,9 +31,11 @@ export function Footer() {
           <div>
             <p className="footer-heading">Connect</p>
             <div className="mt-4 flex gap-2">
-              <a href={SITE_CONFIG.socials.github} target="_blank" rel="noopener noreferrer" aria-label="ROST on GitHub" className="footer-social"><GithubIcon className="h-4 w-4" /></a>
+              <a href={`mailto:${SITE_CONFIG.socials.email}`} aria-label="Email ROST" className="footer-social">
+                <span className="text-xs font-bold">@</span>
+              </a>
+              <a href={SITE_CONFIG.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="ROST on Facebook" className="footer-social"><FacebookIcon className="h-4 w-4" /></a>
               <a href={SITE_CONFIG.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="ROST on LinkedIn" className="footer-social"><LinkedinIcon className="h-4 w-4" /></a>
-              <a href={SITE_CONFIG.socials.discord} target="_blank" rel="noopener noreferrer" aria-label="ROST on Discord" className="footer-social"><DiscordIcon className="h-4 w-4" /></a>
             </div>
             <Link href="/contact" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#ff7a1a]">
               Contact ROST <ArrowUpRight className="h-4 w-4" />

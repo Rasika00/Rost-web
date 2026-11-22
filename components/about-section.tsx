@@ -69,7 +69,7 @@ export function AboutSection({ showFullNavigationLink = true }: AboutSectionProp
                 </h2>
 
                 <p className="text-sm sm:text-base font-sans text-[#e5e5e5] leading-relaxed text-justify">
-                  The <strong className="text-[#ffffff] font-mono font-bold">{CONSTITUTION_DATA.officialName}</strong> (ROST), known within its constitution as &apos;The Society&apos;, is the official student robotics platform under the <span className="text-[#ff7a1a] font-semibold">Faculty of Technology</span>. We provide mentor-guided learning, hands-on robotics engineering, and competitive artificial intelligence development.
+                  The <strong className="text-[#ffffff] font-mono font-bold">{CONSTITUTION_DATA.officialName}</strong> (ROST) is the student-led robotics society of the <span className="text-[#ff7a1a] font-semibold">Faculty of Technology</span>. We bring students together to learn, build, and apply robotics and technology through practical projects and guided activities.
                 </p>
               </div>
 

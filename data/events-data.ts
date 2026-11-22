@@ -43,16 +43,16 @@ export const ROST_EVENTS: RostEvent[] = [
     statusColor: "#22c55e",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794655197/800098088_2066576244020725_3001038137368904299_n.jpg",
     description:
-      "Bridging the gap between academic theory and the dynamic demands of the professional tech landscape with accomplished industry seniors.",
+      "A career guidance session connecting academic studies with professional technology careers.",
     fullOverview:
-      "The ROST Career Awareness Session was successfully held on August 15, 2026, bringing together enthusiastic undergraduates from all batches of the Faculty of Technology. Organized by the Robotic Society of Technology (ROST), the event served as a powerful platform to bridge the gap between academic theory and the dynamic demands of the professional tech landscape.\n\nKey Highlights of the Event:\n• Industry Mentorship & Peer Insights: The session featured accomplished senior and super-senior students currently thriving in the IT industry, who shared their firsthand career journeys, real-world development experiences, and invaluable guidance.\n• Practical Guidance & Sector Readiness: Attendees gained crucial industry insights, practical navigation strategies, and renewed confidence to prepare themselves for the rapidly evolving technology sector.\n\nThis impactful initiative successfully inspired the next wave of tech innovators, equipping students with the clarity and direction needed to excel in their professional journeys.",
+      "The ROST Career Awareness Session was held on August 15, 2026, for undergraduates of the Faculty of Technology. ROST organized the session to help students understand how academic learning relates to careers in the technology sector.\n\nThe session featured senior students working in the IT industry. They shared their career paths, development experience, and practical advice for preparing for employment.\n\nStudents also received guidance on exploring technology roles and building the skills needed for their professional journeys.",
     prizePool: "Industry Career Mentorship & Professional Guidance",
     arenaDimensions: "Faculty Main Auditorium (300+ Seating Capacity)",
     safetyRegulations: [
-      "Industry Mentorship: Firsthand career journeys and development experiences shared by senior alumni thriving in IT.",
-      "Practical Guidance: Crucial tech sector insights, navigation strategies, and preparation for evolving roles.",
-      "Bridging the Gap: Direct exchange connecting academic theory with dynamic professional software engineering demands.",
-      "Inspiring Future Innovators: Empowering students with clarity, renewed confidence, and professional career roadmaps.",
+      "Career experiences shared by senior students working in the IT industry.",
+      "Practical guidance for preparing for technology roles.",
+      "Discussion of the relationship between academic study and professional work.",
+      "Support for students in planning their career paths.",
     ],
     schedule: [
       { time: "09:30 AM", activity: "Opening Remarks by ROST Executive Board", stage: "Main Auditorium" },
@@ -77,15 +77,15 @@ export const ROST_EVENTS: RostEvent[] = [
     statusColor: "#22c55e",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794655567/778034194_1073597152298589_8234444454717473168_n.jpg",
     description:
-      "From understanding the basics to bringing code to life, an exciting hands-on journey into the world of IoT and embedded technology with physical ESP32 boards.",
+      "A practical introduction to ESP32 boards, IoT concepts, and embedded programming.",
     fullOverview:
-      "From understanding the basics to bringing code to life, the ESP32 Workshop 2026 was an exciting hands-on journey into the world of IoT and embedded technology.\n\nOrganized by the Robotic Society of Technology (ROST) and held on 14 August 2026, the workshop introduced participants to the fundamentals of the ESP32 board, its applications, and the core basics of programming.\n\nKey Highlights of the Workshop:\n• Theory to Practice: Starting with essential foundational theory, participants seamlessly moved into an engaging hands-on practical session.\n• Hardware Experience: Attendees worked directly with physical ESP32 boards, learning step-by-step how to write, debug, and upload code to turn abstract concepts into tangible, working projects.\n• Skill Enhancement: It provided a valuable, immersive opportunity for undergraduates to explore embedded systems, strengthen hardware integration skills, and experience modern ESP32 IoT technology firsthand.",
+      "The ESP32 Workshop 2026 was held on August 14, 2026, for students of the Faculty of Technology. ROST organized the workshop to introduce participants to the ESP32 board, basic programming, and practical IoT applications.\n\nThe programme moved from introductory theory to hands-on work. Participants used physical ESP32 boards to write, debug, and upload code. The workshop gave students an opportunity to explore embedded systems and strengthen their hardware integration skills.",
     prizePool: "Hands-on Hardware Experience & IoT Skill Enhancement",
     arenaDimensions: "IoT & Embedded Systems Lab",
     safetyRegulations: [
-      "Theory to Practice: Seamless transition from foundational embedded theory to interactive practical sessions.",
-      "Hardware Experience: Step-by-step coding, debugging, and flashing directly onto physical ESP32 microcontrollers.",
-      "Skill Enhancement: Immersive opportunity for undergraduates to explore modern embedded systems and IoT integration.",
+      "Introduction to ESP32 concepts and embedded programming.",
+      "Hands-on coding, debugging, and uploading programs to ESP32 boards.",
+      "Practical exploration of sensors and IoT integration.",
     ],
     schedule: [
       { time: "09:00 AM", activity: "ESP32 Architecture & Fundamentals", stage: "Main Lab" },
@@ -109,15 +109,15 @@ export const ROST_EVENTS: RostEvent[] = [
     statusColor: "#22c55e",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794657132/654499668_940818692243103_7231100990043212697_n.jpg",
     description:
-      "A dynamic hands-on workshop providing participants with comprehensive knowledge about Arduino microcontrollers, embedded programming, and physical hardware logic.",
+      "A hands-on workshop introducing Arduino microcontrollers, programming, and simple hardware projects.",
     fullOverview:
-      "The Arduino Workshop 2026, organized by the Robotic Society of Technology (ROST) at the Faculty of Technology, Rajarata University of Sri Lanka, was successfully held on February 22, 2026.\n\nKey Highlights of the Workshop:\n• Immersive Learning: The dynamic workshop provided participants with comprehensive, foundational knowledge about Arduino microcontrollers and embedded programming.\n• Real-Time Problem Solving: Through engaging activities and practical, real-time problem-solving challenges, students experienced firsthand how to bridge software logic with physical hardware components.\n• Fostering Technical Excellence: The workshop concluded with great success, marking another milestone in fostering creativity, innovation, and technical expertise within the Faculty of Technology.",
+      "The Arduino Workshop 2026 was held on February 22, 2026, at the Faculty of Technology, Rajarata University of Sri Lanka. ROST organized the workshop to introduce students to Arduino microcontrollers and embedded programming.\n\nParticipants completed practical exercises that connected software with electronic hardware. The programme encouraged problem-solving, creativity, and the confident use of Arduino tools.",
     prizePool: "Arduino Hardware Logic & Embedded Prototyping Skills",
     arenaDimensions: "Faculty Hardware & Electronics Laboratory",
     safetyRegulations: [
-      "Immersive Learning: Comprehensive foundational knowledge about Arduino microcontrollers and C++ embedded programming.",
-      "Real-Time Problem Solving: Hands-on challenges bridging software logic directly with physical electronic hardware.",
-      "Fostering Technical Excellence: Inspiring creative innovation and technical mechatronics expertise within the Faculty.",
+      "Foundational learning about Arduino boards and embedded programming.",
+      "Practical activities connecting software with electronic hardware.",
+      "Guided exercises in problem-solving and project development.",
     ],
     schedule: [
       { time: "09:00 AM", activity: "Arduino Microcontroller Architecture & Pinout Principles", stage: "Main Lab" },
@@ -142,15 +142,15 @@ export const ROST_EVENTS: RostEvent[] = [
     statusColor: "#22c55e",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794657414/624524630_899576653033974_6667067312148271890_n.jpg",
     description:
-      "Introductory session for newcomers featuring interactive learning, hands-on robotics fundamentals, and expert insights from guest speaker Mr. Husni Mohomad.",
+      "An introductory session for new students, with basic robotics concepts and a guest presentation.",
     fullOverview:
-      "The Robotic Society of Technology (ROST) of the Faculty of Technology, Rajarata University of Sri Lanka, successfully hosted the \"Introduction to Robotics\" session for newcomers on January 25, 2026, at the faculty premises.\n\nKey Highlights of the Session:\n• Interactive & Engaging Learning: The session featured a vibrant mix of fun games and interactive discussions, helping new students grasp the fundamental concepts of Robotics and IoT and their real-world applications with ease.\n• Expert Guidance & Motivation: The event was graced by guest speaker Mr. Husni Mohomad, Lecturer from the Department of Information and Communication Technology, who shared invaluable industry insights and inspired students to dive into innovative technologies.\n• Sparking Curiosity: The gathering successfully fostered a spirit of curiosity, collaboration, and teamwork among the undergraduates, marking a memorable start to their tech journeys.",
+      "ROST held an Introduction to Robotics session for new students on January 25, 2026, at the Faculty of Technology, Rajarata University of Sri Lanka.\n\nThe programme introduced robotics and IoT through discussions and interactive activities. Guest speaker Mr. Husni Mohomad, Lecturer in the Department of Information and Communication Technology, spoke about technology learning and practical applications. The session encouraged students to collaborate and explore robotics further.",
     prizePool: "Robotics & IoT Fundamentals & Expert Industry Insights",
     arenaDimensions: "Faculty Premises & Demonstration Bay",
     safetyRegulations: [
-      "Interactive Learning: Foundational concepts of Robotics and IoT explained through collaborative engagement and real-world examples.",
-      "Expert Guidance: Invaluable industry insights shared by Mr. Husni Mohomad, Lecturer at the Dept. of ICT.",
-      "Sparking Curiosity: Fostering teamwork, creative thinking, and tech innovation among new technology undergraduates.",
+      "Introduction to basic robotics and IoT concepts.",
+      "Guest presentation by Mr. Husni Mohomad, Lecturer in the Department of ICT.",
+      "Group activities that encourage collaboration and curiosity.",
     ],
     schedule: [
       { time: "09:30 AM", activity: "Welcome Address & Introduction to ROST Society", stage: "Main Hall" },

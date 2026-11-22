@@ -12,9 +12,9 @@ export default function BoardPage() {
 
   const tiers = [
     "All",
-    "Executive Directorate",
-    "Technical Directorate",
-    "Operations & Logistics",
+    "Executive Committee",
+    "Technical Committee",
+    "Operations",
   ];
 
   const filteredMembers = useMemo(() => {
@@ -48,7 +48,7 @@ export default function BoardPage() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#a3a3a3] font-sans leading-relaxed">
-              The executive officers and squadron leads directing the Robotic Society of Technology (ROST), Faculty of Technology.
+              Meet the students who lead ROST activities and support the society's programmes at the Faculty of Technology.
             </p>
           </div>
         </ScrollReveal>
@@ -64,24 +64,23 @@ export default function BoardPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search board members by name, role, or division..."
+                placeholder="Search by name, role, or division..."
                 className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-xs font-mono text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00] focus:ring-1 focus:ring-[#ff6b00] transition-colors"
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-mono text-[#737373] mr-2">TIER:</span>
+              <span className="text-[11px] font-mono text-[#737373] mr-2">FILTER:</span>
               {tiers.map((tier) => {
                 const isActive = selectedTier === tier;
                 return (
                   <button
                     key={tier}
                     onClick={() => setSelectedTier(tier)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-mono tracking-wider transition-all cursor-pointer ${
-                      isActive
-                        ? "bg-[#ff6b00] text-[#080808] font-bold shadow-[0_0_15px_rgba(255,107,0,0.35)]"
-                        : "bg-[#171717] text-[#a3a3a3] hover:text-[#fafafa] hover:bg-[#202020] border border-[#262626]"
-                    }`}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-mono tracking-wider transition-all cursor-pointer ${isActive
+                      ? "bg-[#ff6b00] text-[#080808] font-bold shadow-[0_0_15px_rgba(255,107,0,0.35)]"
+                      : "bg-[#171717] text-[#a3a3a3] hover:text-[#fafafa] hover:bg-[#202020] border border-[#262626]"
+                      }`}
                   >
                     {tier}
                   </button>
