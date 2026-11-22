@@ -5,15 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  Cpu,
-  Bot,
-  Zap,
-  Radio,
   Menu,
   X,
-  ExternalLink,
   ChevronRight,
-  ShieldAlert,
 } from "lucide-react";
 import { SITE_CONFIG, NavItem } from "@/data/site-data";
 
@@ -70,11 +64,6 @@ export function Navigation() {
   }, [pathname]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
-    if (item.href === "/projects") {
-      setMobileOpen(false);
-      return;
-    }
-
     if (pathname === "/") {
       e.preventDefault();
       setMobileOpen(false);
@@ -170,8 +159,7 @@ export function Navigation() {
                 const isActive =
                   pathname === "/"
                     ? activeSection === item.sectionId
-                    : pathname === item.href ||
-                      (item.href === "/projects" && pathname === "/project");
+                    : pathname === item.href;
 
                 return (
                   <Link
@@ -242,8 +230,7 @@ export function Navigation() {
               const isActive =
                 pathname === "/"
                   ? activeSection === item.sectionId
-                  : pathname === item.href ||
-                    (item.href === "/projects" && pathname === "/project");
+                  : pathname === item.href;
               return (
                 <Link
                   key={item.name}
@@ -275,15 +262,6 @@ export function Navigation() {
 
           {/* Mobile Footer Quick Actions */}
           <div className="space-y-4 pt-6 border-t border-[#262626]">
-            <Link
-              href="/projects"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#141414] border border-[#262626] text-xs font-mono text-[#fafafa] hover:border-[#ff6b00]"
-            >
-              <Bot className="w-4 h-4 text-[#ff6b00]" />
-              <span>Our Projects</span>
-            </Link>
-
             <div className="flex items-center justify-between text-[11px] font-mono text-[#737373] px-1">
               <span>{SITE_CONFIG.affiliation.faculty}</span>
               <span className="text-[#ff6b00]">ROST Robotics Society</span>

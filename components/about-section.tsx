@@ -68,7 +68,7 @@ export function AboutSection({ showFullNavigationLink = true }: AboutSectionProp
                   ABOUT <span className="text-[#ff6b00]">{CONSTITUTION_DATA.shortForm}</span>
                 </h2>
 
-                <p className="text-sm sm:text-base font-sans text-[#e5e5e5] leading-relaxed text-justify">
+                <p className="text-base font-sans text-[#e5e5e5] leading-[1.65]">
                   The <strong className="text-[#ffffff] font-mono font-bold">{CONSTITUTION_DATA.officialName}</strong> (ROST) is the student-led robotics society of the <span className="text-[#ff7a1a] font-semibold">Faculty of Technology</span>. We bring students together to learn, build, and apply robotics and technology through practical projects and guided activities.
                 </p>
               </div>
@@ -76,7 +76,7 @@ export function AboutSection({ showFullNavigationLink = true }: AboutSectionProp
               {/* Right: Small Auto-Changing Image Card */}
               <div className="md:col-span-5 flex">
                 <div
-                  className="relative w-full h-[220px] sm:h-[240px] md:h-full min-h-[220px] max-h-[300px] rounded-xl overflow-hidden border border-white/[0.12] hover:border-[#ff6b00]/50 transition-all duration-300 shadow-md bg-black/40 group/side-slider"
+                  className="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:h-full md:min-h-[260px] md:max-h-[320px] rounded-xl overflow-hidden border border-white/[0.12] hover:border-[#ff6b00]/50 transition-all duration-300 shadow-md bg-black/40 group/side-slider"
                   onMouseEnter={() => setIsPaused(true)}
                   onMouseLeave={() => setIsPaused(false)}
                 >
@@ -154,11 +154,11 @@ export function AboutSection({ showFullNavigationLink = true }: AboutSectionProp
                       Our Vision
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base text-[#ffffff] font-mono italic text-justify leading-relaxed">
+                  <p className="text-base text-[#ffffff] font-sans leading-[1.65]">
                     &ldquo;{CONSTITUTION_DATA.articles.article2.vision.verbatim}&rdquo;
                   </p>
                 </div>
-                <p className="text-xs sm:text-sm text-[#e0e0e0] font-sans text-justify leading-relaxed">
+                <p className="text-sm text-[#e0e0e0] font-sans leading-[1.65]">
                   {CONSTITUTION_DATA.articles.article2.vision.lead}
                 </p>
               </div>
@@ -172,11 +172,11 @@ export function AboutSection({ showFullNavigationLink = true }: AboutSectionProp
                       Our Mission
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base text-[#ffffff] font-mono italic text-justify leading-relaxed">
+                  <p className="text-base text-[#ffffff] font-sans leading-[1.65]">
                     &ldquo;{CONSTITUTION_DATA.articles.article2.mission.verbatim}&rdquo;
                   </p>
                 </div>
-                <p className="text-xs sm:text-sm text-[#e0e0e0] font-sans text-justify leading-relaxed">
+                <p className="text-sm text-[#e0e0e0] font-sans leading-[1.65]">
                   {CONSTITUTION_DATA.articles.article2.mission.lead}
                 </p>
               </div>
@@ -232,7 +232,7 @@ export function AboutSection({ showFullNavigationLink = true }: AboutSectionProp
                 <div className="p-5 sm:p-6 pt-3 border-t border-white/[0.08] space-y-4 bg-black/30">
                   {/* Lead text */}
                   {CONSTITUTION_DATA.articles.article3.lead && (
-                    <p className="text-xs sm:text-sm text-[#e0e0e0] font-sans leading-relaxed text-justify">
+                    <p className="text-sm text-[#e0e0e0] font-sans leading-[1.65]">
                       {CONSTITUTION_DATA.articles.article3.lead}
                     </p>
                   )}
@@ -255,7 +255,7 @@ export function AboutSection({ showFullNavigationLink = true }: AboutSectionProp
                             </span>
                           )}
                         </div>
-                        <p className="text-xs sm:text-sm text-[#d4d4d4] font-sans leading-relaxed text-justify">
+                        <p className="text-sm text-[#d4d4d4] font-sans leading-[1.65]">
                           {obj.description}
                         </p>
                       </div>
@@ -288,7 +288,7 @@ export function AboutSection({ showFullNavigationLink = true }: AboutSectionProp
               <div className="font-mono font-bold text-xs sm:text-sm text-[#ffffff] uppercase">
                 Membership Eligibility & Identification (Article 4)
               </div>
-              <p className="text-xs sm:text-sm text-[#e0e0e0] leading-relaxed text-justify">
+              <p className="text-sm text-[#e0e0e0] leading-[1.65]">
                 All undergraduate students enrolled in the Faculty of Technology are eligible to join. Active members receive an official Society ID card (valid for 1 year for junior members).
               </p>
             </div>

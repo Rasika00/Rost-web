@@ -23,7 +23,6 @@ export function Footer() {
             <div className="mt-4 grid gap-3 text-sm">
               <Link href="/about">About ROST</Link>
               <Link href="/events">Events</Link>
-              <Link href="/projects">Projects</Link>
               <Link href="/gallery">Gallery</Link>
             </div>
           </nav>

@@ -76,8 +76,7 @@ body {
 
 /* Clean, natural typography */
 .text-justify {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: left;
 }
 
 /* Lenis Momentum Smooth Scrolling */
@@ -391,6 +390,53 @@ html.lenis, html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  /* Mobile performance overrides */
+  @media (max-width: 767px) {
+    .subpage-background {
+      display: none;
+    }
+
+    .scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .hero-background-image {
+      animation: none !important;
+    }
+
+    .hero-soft-light,
+    .hero-particles,
+    .hero-light-sweep {
+      display: none;
+    }
+
+    .hero-background-image {
+      will-change: auto;
+    }
+
+    .premium-card,
+    .event-card,
+    .gallery-card,
+    .board-card,
+    .contact-panel {
+      backdrop-filter: none;
+    }
+
+    .mission-card:hover,
+    .project-card:hover,
+    .event-card:hover,
+    .board-card:hover {
+      transform: none;
+    }
+
+    .group-hover\:scale-\[1\.04\],
+    .group-hover\:scale-\[1\.035\] {
+      transform: none !important;
+    }
+  }
 }
 
 .hero-background-image {
@@ -659,7 +705,7 @@ body.event-modal-open [data-nav-header] {
   color: #fafafa;
 }
 .project-card h3 { font-size: 1.15rem; }
-.event-card h3 { min-height: 3.9em; font-size: 0.95rem; line-height: 1.35; }
+.event-card h3 { min-height: 0; margin-top: 0; font-size: 0.95rem; line-height: 1.35; }
 .board-card h3 { font-size: 0.9rem; line-height: 1.25; }
 .gallery-card h3 { font-size: 1.15rem; line-height: 1.2; }
 .project-card p,
@@ -833,4 +879,446 @@ footer nav a:hover { color: #fafafa; }
   .gallery-grid > div:nth-child(1) { grid-row: span 1; }
   .contact-aside { border-top: 1px solid rgba(255, 255, 255, 0.08); border-left: 0; }
   .board-card h3 { font-size: 0.78rem; }
+}
+
+/* Mobile-first ROST design system */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+}
+
+body,
+p,
+li {
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.text-justify {
+  text-align: left;
+  text-justify: auto;
+}
+
+p {
+  line-height: 1.65;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.rost-section {
+  padding-top: clamp(3.5rem, 10vw, 6rem);
+  padding-bottom: clamp(3.5rem, 10vw, 6rem);
+}
+
+.section-heading-grid {
+  gap: 0.75rem;
+}
+
+.section-heading-grid h2,
+.contact-panel h2 {
+  margin-top: 0.35rem;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(1.75rem, 8vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.section-kicker,
+.premium-card-label {
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+}
+
+.section-summary,
+.mission-card p,
+.mission-card h3,
+.event-card p,
+.board-card p,
+.contact-field,
+.contact-link span {
+  min-width: 0;
+  text-align: left;
+}
+
+.section-summary {
+  max-width: 42rem;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.premium-card,
+.mission-card,
+.event-card,
+.gallery-card,
+.board-card,
+.contact-panel {
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.mission-card h3 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.05rem, 5vw, 1.35rem);
+  line-height: 1.35;
+}
+
+.mission-card p {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #c5c5c5;
+}
+
+.premium-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.rost-primary-button,
+.rost-secondary-button {
+  min-height: 48px;
+  width: 100%;
+}
+
+.event-card h3 {
+  min-height: 0;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.event-card p {
+  display: block;
+  min-height: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  -webkit-line-clamp: unset;
+  max-width: 34rem;
+}
+
+.gallery-grid {
+  grid-template-columns: 1fr;
+  grid-auto-rows: auto;
+  gap: 0.75rem;
+}
+
+.gallery-grid > div,
+.gallery-grid > div:nth-child(1),
+.gallery-grid > div:nth-child(2),
+.gallery-grid > div:nth-child(3),
+.gallery-grid > div:nth-child(4) {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.gallery-card {
+  min-height: 260px;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-card-copy {
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+}
+
+.board-card h3 {
+  font-family: var(--font-geist-sans), sans-serif;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.board-card p {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 0.78rem;
+}
+
+.contact-panel {
+  grid-template-columns: 1fr;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  min-height: 48px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.contact-link {
+  align-items: center;
+  min-height: 72px;
+  padding: 0.9rem;
+}
+
+.contact-link span {
+  min-width: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.contact-link small {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .rost-primary-button,
+  .rost-secondary-button {
+    width: auto;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-card {
+    min-height: 220px;
+  }
+
+  .gallery-grid > div:nth-child(1) {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-heading-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+  }
+
+  .contact-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .gallery-grid > div:nth-child(1) {
+    grid-column: span 7;
+  }
+
+  .gallery-grid > div:nth-child(2),
+  .gallery-grid > div:nth-child(3),
+  .gallery-grid > div:nth-child(4) {
+    grid-column: span 5;
+  }
+}
+
+@media (max-width: 639px) {
+  main,
+  section,
+  header,
+  footer {
+    max-width: 100%;
+  }
+
+  #home {
+    min-height: 88dvh;
+    padding: 7rem 1.25rem 5.25rem;
+  }
+
+  #home h1 {
+    max-width: 12ch;
+    font-family: var(--font-geist-sans), sans-serif;
+    font-size: clamp(2.35rem, 12vw, 3.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+
+  #home p {
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  #home .rost-primary-button {
+    width: fit-content;
+    min-height: 44px;
+    min-width: 0;
+    padding: 0.75rem 1.1rem;
+  }
+
+  #home [aria-label="Scroll to About ROST"] {
+    bottom: 1.25rem;
+  }
+
+  .section-heading-grid h2,
+  .contact-panel h2 {
+    font-size: clamp(1.75rem, 9vw, 2.35rem);
+  }
+
+  .section-summary {
+    font-size: 0.95rem;
+  }
+
+  .event-card .p-5 {
+    padding: 1.25rem;
+  }
+
+  .board-card {
+    border-radius: 0.85rem;
+  }
+
+  .board-card [class*="p-4"],
+  .board-card [class*="p-5"] {
+    padding: 0.75rem;
+  }
+
+  .contact-aside {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .gallery-card {
+    min-height: 240px;
+  }
+
+  header nav {
+    border-radius: 0.85rem;
+  }
+
+  header nav > div {
+    min-height: 52px;
+  }
+
+  [aria-label="Open Navigation Menu"] {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 359px) {
+  #home {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  #home h1 {
+    font-size: 2.2rem;
+  }
+
+  .rost-section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .premium-card,
+  .mission-card {
+    padding: 1.25rem;
+  }
+}
+
+/* Consistent subpage and card typography */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-family: var(--font-geist-sans), sans-serif;
+  text-transform: none;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  font-size: clamp(2rem, 9vw, 3.5rem);
+}
+
+h2,
+h3 {
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+h1 + p,
+h2 + p,
+h3 + p {
+  margin-top: 0.65rem;
+}
+
+.min-h-screen.pt-24,
+.min-h-screen.pt-20 {
+  padding-bottom: 4rem;
+}
+
+.line-clamp-2,
+.line-clamp-1 {
+  -webkit-line-clamp: unset;
+  white-space: normal;
+}
+
+@media (max-width: 639px) {
+  .min-h-screen.pt-24,
+  .min-h-screen.pt-20,
+  .min-h-screen.pt-28 {
+    padding-top: 6.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .min-h-screen h1 {
+    font-size: clamp(2rem, 10vw, 2.65rem);
+  }
+
+  .min-h-screen p {
+    font-size: 1rem;
+  }
+
+  .max-w-6xl,
+  .max-w-5xl,
+  .max-w-3xl {
+    width: 100%;
+  }
+
+  .rounded-2xl {
+    border-radius: 0.9rem;
+  }
+
+  .grid.grid-cols-2 {
+    gap: 0.65rem;
+  }
+
+  .contact-field {
+    font-size: 0.75rem;
+  }
+
+  .contact-field input,
+  .contact-field select,
+  .contact-field textarea {
+    width: 100%;
+  }
+
+  .columns-1,
+  .columns-2,
+  .columns-3 {
+    column-count: 1;
+  }
+
+  footer {
+    padding-inline: 0;
+  }
+
+  .footer-heading {
+    margin-bottom: 0.25rem;
+  }
 }

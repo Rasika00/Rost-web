@@ -85,7 +85,7 @@ export function ScrollReveal({
   };
 
   return (
-    <div ref={ref} style={style} className={className}>
+    <div ref={ref} style={style} className={`scroll-reveal ${className}`}>
       {children}
     </div>
   );

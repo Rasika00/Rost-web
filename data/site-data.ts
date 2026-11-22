@@ -47,7 +47,6 @@ export const SITE_CONFIG = {
     { name: "Home", href: "/", sectionId: "home", description: "ROST introduction" },
     { name: "About", href: "/#about", sectionId: "about", description: "Mission, vision, and objectives" },
     { name: "Events", href: "/events", sectionId: "events", description: "Society events and workshops" },
-    { name: "Projects", href: "/projects", sectionId: "projects", description: "Engineering and robotics projects" },
     { name: "Gallery", href: "/gallery", sectionId: "gallery", description: "Event photographs" },
     { name: "Board", href: "/board", sectionId: "board", description: "Executive committee members" },
     { name: "Contact", href: "/#contact", sectionId: "contact", description: "Get in Touch" },

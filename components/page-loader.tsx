@@ -29,6 +29,14 @@ export function PageLoader({ onComplete, forceShow = false }: PageLoaderProps) {
   }, [handleFinish]);
 
   useEffect(() => {
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      window.requestAnimationFrame(() => {
+        setIsVisible(false);
+        onComplete?.();
+      });
+      return;
+    }
+
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       handleFinish();

@@ -3,7 +3,7 @@
 export function SubpageBackground() {
   return (
     <div
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
+      className="subpage-background fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
       style={{ transform: "translateZ(0)", willChange: "transform" }}
       aria-hidden="true"
     >

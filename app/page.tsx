@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Calendar,
   ChevronDown,
   ExternalLink,
   MapPin,
@@ -110,22 +109,10 @@ export default function HomePage() {
                 <span className="block text-[#ff6b00]">through robotics</span>
               </h1>
 
-              <p className="mt-6 max-w-2xl text-base leading-7 text-[#d4d4d4] sm:text-lg sm:leading-8">
-                ROST is a student-led community where ideas become working solutions through
-                robotics, embedded systems, IoT, and hands-on engineering.
-              </p>
-
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/projects"
-                  className="rost-primary-button inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-bold"
-                >
-                  Explore Our Projects
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
                   href="/contact"
-                  className="rost-secondary-button inline-flex min-h-12 items-center justify-center rounded-lg px-6 text-sm font-bold"
+                  className="rost-primary-button inline-flex min-h-12 items-center justify-center rounded-lg px-6 text-sm font-bold"
                 >
                   Join the Society
                 </Link>
@@ -210,9 +197,7 @@ export default function HomePage() {
                     <div className="event-card-status">{event.status}</div>
                   </div>
                   <div className="p-5">
-                    <div className="event-meta"><Calendar className="h-3.5 w-3.5" /> {event.date}</div>
                     <h3>{event.title}</h3>
-                    <p>{event.description}</p>
                   </div>
                 </button>
               </ScrollReveal>
