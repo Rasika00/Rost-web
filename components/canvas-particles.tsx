@@ -19,6 +19,11 @@ export function CanvasParticles({ className = "" }: { className?: string }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    if (reduceMotion || isMobile) {
+      return;
+    }
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
@@ -99,10 +104,16 @@ export function CanvasParticles({ className = "" }: { className?: string }) {
     observer.observe(canvas);
 
     let frame = 0;
+    let lastFrameTime = 0;
     const maxDist = 110;
 
-    const render = () => {
+    const render = (time = 0) => {
       if (!isVisible) return;
+      if (time - lastFrameTime < 33) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = time;
       frame++;
       ctx.clearRect(0, 0, width, height);
 

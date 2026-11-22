@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
 
 interface PageLoaderProps {
   onComplete?: () => void;
@@ -30,6 +29,12 @@ export function PageLoader({ onComplete, forceShow = false }: PageLoaderProps) {
   }, [handleFinish]);
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      handleFinish();
+      return;
+    }
+
     // Only skip if seen in session AND forceShow is not set
     if (!forceShow) {
       const seen = sessionStorage.getItem("rost_boot_complete");
@@ -48,27 +53,22 @@ export function PageLoader({ onComplete, forceShow = false }: PageLoaderProps) {
     };
     window.addEventListener("keydown", onKeyDown);
 
-    // Smooth loading progress animation
+    // Short, deterministic loading progress avoids a long blocking intro.
     const interval = setInterval(() => {
       setProgress((prev) => {
-        const increment = prev < 50
-          ? Math.floor(Math.random() * 4) + 2
-          : prev < 85
-          ? Math.floor(Math.random() * 3) + 2
-          : Math.floor(Math.random() * 5) + 3;
-
+        const increment = prev < 55 ? 8 : 12;
         const next = Math.min(100, prev + increment);
 
         if (next >= 100) {
           clearInterval(interval);
           setTimeout(() => {
             handleFinish();
-          }, 400);
+          }, 180);
           return 100;
         }
         return next;
       });
-    }, 36);
+    }, 55);
 
     return () => {
       clearInterval(interval);

@@ -96,7 +96,6 @@ export function AboutSection({ showFullNavigationLink = true }: AboutSectionProp
                           className="object-cover"
                           sizes="(max-width: 768px) 100vw, 420px"
                           priority={idx === 0}
-                          unoptimized
                         />
                       </div>
                     );

@@ -35,7 +35,7 @@ export const ARTICLES_DATA: Article[] = [
     author: {
       name: "Dulara Abishek",
       role: "Technical Team Lead",
-      avatar: "/images/team/kaito-takahashi.png",
+      avatar: "/images/team/kaito-takahashi.webp",
     },
     tags: ["FOC", "STM32H7", "CAN-FD", "Brushless Motors", "C++ Embedded"],
     snippets: [
@@ -84,7 +84,7 @@ void MotorController::ExecuteFocLoop(float i_alpha, float i_beta, float rotor_th
     author: {
       name: "Rasika Priyanath",
       role: "Web & Software Lead",
-      avatar: "/images/team/marina-vargas.png",
+      avatar: "/images/team/marina-vargas.webp",
     },
     tags: ["ROS 2 Humble", "Nav2", "DDS", "LiDAR SLAM", "Linux RT-Preempt"],
     snippets: [
@@ -126,7 +126,7 @@ void MotorController::ExecuteFocLoop(float i_alpha, float i_beta, float rotor_th
     author: {
       name: "Divantha Ambrose",
       role: "President",
-      avatar: "/images/team/tariq-al-mansoor.png",
+      avatar: "/images/team/tariq-al-mansoor.webp",
     },
     tags: ["KiCAD 8", "4-Layer PCB", "CAN-FD", "Thermal Design", "Hardware"],
     snippets: [
@@ -160,7 +160,7 @@ Layer 4 (Bottom Signal):   1.0 oz Cu (Low-noise analog feedback & shunts)`,
     author: {
       name: "Siyath Weerasinghe",
       role: "Vice President",
-      avatar: "/images/team/marina-vargas.png",
+      avatar: "/images/team/marina-vargas.webp",
     },
     tags: ["LiDAR SLAM", "LIO-SAM", "GTSAM", "Point Cloud", "Jetson Orin"],
     snippets: [

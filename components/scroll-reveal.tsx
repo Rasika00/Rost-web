@@ -81,9 +81,7 @@ export function ScrollReveal({
     transform: isVisible
       ? "translate3d(0, 0, 0) scale3d(1, 1, 1)"
       : getInitialTransform(),
-    filter: isVisible ? "blur(0px)" : blur ? "blur(8px)" : "none",
-    transition: `opacity ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, filter ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
-    willChange: "transform, opacity, filter",
+    transition: `opacity ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
   };
 
   return (

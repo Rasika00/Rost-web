@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -37,8 +38,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { CanvasParticles } from "@/components/canvas-particles";
-import { BotDetailModal } from "@/components/bot-detail-modal";
-import { EventDetailModal } from "@/components/event-detail-modal";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { SITE_CONFIG } from "@/data/site-data";
 import { BOT_FLEET, Bot } from "@/data/bot-data";
@@ -47,13 +46,34 @@ import { ROST_ALBUMS, RostAlbum } from "@/data/gallery-data";
 import { TEAM_MEMBERS, TeamMember } from "@/data/team-data";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { AboutSection } from "@/components/about-section";
-import { AlbumDetailModal } from "@/components/album-detail-modal";
+
+const BotDetailModal = dynamic(
+  () => import("@/components/bot-detail-modal").then((mod) => mod.BotDetailModal),
+  { ssr: false }
+);
+const EventDetailModal = dynamic(
+  () => import("@/components/event-detail-modal").then((mod) => mod.EventDetailModal),
+  { ssr: false }
+);
+const AlbumDetailModal = dynamic(
+  () => import("@/components/album-detail-modal").then((mod) => mod.AlbumDetailModal),
+  { ssr: false }
+);
 
 export default function HomePage() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
+  const [enableHeroVideo, setEnableHeroVideo] = useState(false);
 
   useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    setEnableHeroVideo(!isMobile && !reduceMotion && !saveData);
+  }, []);
+
+  useEffect(() => {
+    if (!enableHeroVideo) return;
     const video = videoRef.current;
     if (video) {
       video.playbackRate = 1.25;
@@ -78,7 +98,7 @@ export default function HomePage() {
 
     observer.observe(hero);
     return () => observer.disconnect();
-  }, []);
+  }, [enableHeroVideo]);
 
   const [selectedBot, setSelectedBot] = useState<Bot | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<ArenaEvent | null>(null);
@@ -155,17 +175,27 @@ export default function HomePage() {
       >
         {/* Looping Hero Background Video fixed to exact web screen size */}
         <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            style={{ transform: "translateZ(0)", willChange: "transform" }}
-            className="w-full h-full min-w-full min-h-full object-cover object-center opacity-85 brightness-95 contrast-105"
-            src={SITE_CONFIG.heroVideo}
+          <div
+            className="absolute inset-0 bg-cover bg-center md:bg-[none]"
+            style={{ backgroundImage: "url('/images/rost-loader-frame.webp')" }}
+            aria-hidden="true"
           />
+          {enableHeroVideo && (
+            <video
+              ref={videoRef}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              width="1280"
+              height="720"
+              poster="/images/rost-loader-frame.webp"
+              style={{ transform: "translateZ(0)", willChange: "transform" }}
+              className="absolute inset-0 w-full h-full min-w-full min-h-full object-cover object-center opacity-85 brightness-95 contrast-105"
+              src={SITE_CONFIG.heroVideo}
+            />
+          )}
           {/* Directional Contrast Gradient: Darkens left side for text readability while leaving the rest vivid */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/70 to-[#080808]/20" />
           {/* Subtle Vertical Fade for Seamless Section Blending */}
