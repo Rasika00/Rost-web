@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,8 +37,6 @@ import {
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
-import { CanvasParticles } from "@/components/canvas-particles";
-import { HeroRoboticsAnimation } from "@/components/hero-robotics-animation";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { SITE_CONFIG } from "@/data/site-data";
 import { BOT_FLEET, Bot } from "@/data/bot-data";
@@ -62,7 +60,6 @@ const AlbumDetailModal = dynamic(
 );
 
 export default function HomePage() {
-  const heroSectionRef = useRef<HTMLElement>(null);
   const [selectedBot, setSelectedBot] = useState<Bot | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<ArenaEvent | null>(null);
   const [selectedAlbum, setSelectedAlbum] = useState<RostAlbum | null>(null);
@@ -128,17 +125,33 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen bg-transparent">
-      {/* Full Home Page Persistent Interactive Robotics Background Animation */}
-      <HeroRoboticsAnimation className="fixed inset-0 z-0" />
-
       {/* =========================================================================
           TOPIC 01: HOME (HERO SECTION)
           ========================================================================= */}
       <section
         id="home"
-        ref={heroSectionRef}
         className="relative h-screen h-[100dvh] w-full flex flex-col justify-center items-start text-left px-4 sm:px-8 lg:px-16 pt-20 sm:pt-24 pb-16 overflow-hidden"
       >
+        {/* ROST hero artwork */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+          <Image
+            src="/assets/rost-hero.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="hero-background-image object-cover"
+          />
+          <div className="hero-dark-overlay absolute inset-0" />
+          <div className="hero-soft-light absolute inset-0" />
+          <div className="hero-particles absolute inset-0" />
+          <div className="hero-light-sweep absolute inset-0" />
+        </div>
+
+        {/* Ambient Radial Glowing Orbs */}
+        <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-b from-[#ff6b00]/15 via-transparent to-transparent rounded-full blur-3xl pointer-events-none z-[1]" />
+        <div className="absolute inset-0 bg-grid-cyber opacity-20 pointer-events-none z-[1]" />
+
         <div className="relative z-10 max-w-4xl w-full space-y-6">
           <ScrollReveal direction="down" duration={0.7}>
             {/* Giant Futuristic Headline */}
@@ -172,22 +185,6 @@ export default function HomePage() {
               </div>
             </div>
           </ScrollReveal>
-        </div>
-
-        {/* Hero Mech Visual on the right side with scanning laser */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-full md:w-1/2 h-full pointer-events-none flex items-center justify-end pr-0 lg:pr-8 opacity-80 z-[5]">
-          <div className="relative w-[280px] sm:w-[400px] md:w-[500px] lg:w-[600px] aspect-square">
-            <Image
-              src="/images/rost-loader-frame.webp"
-              alt="ROST Autonomous Robotics Platform"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-contain object-right drop-shadow-[0_0_50px_rgba(255,107,0,0.35)] select-none"
-            />
-            {/* Animated Laser Scanline */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff6b00]/25 to-transparent h-20 animate-laser-sweep pointer-events-none" />
-          </div>
         </div>
 
         {/* Scroll To Initialize Trigger */}
