@@ -5,46 +5,27 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Plus,
-  Cpu,
-  Bot as BotIcon,
-  Zap,
-  Crosshair,
-  Shield,
-  Activity,
   ArrowRight,
-  ExternalLink,
-  Award,
-  Sparkles,
-  Layers,
-  Flame,
-  Radio,
-  MapPin,
-  Maximize2,
-  X,
-  Send,
-  MessageSquare,
-  CheckCircle2,
-  Wrench,
-  Compass,
-  FileText,
-  Mail,
-  ShieldCheck,
   Calendar,
-  Users,
+  ChevronDown,
+  Cpu,
+  ExternalLink,
+  MapPin,
+  MessageSquare,
+  Send,
+  Target,
+  Zap,
+  CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
-import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { GithubIcon } from "@/components/icons";
 import { SITE_CONFIG } from "@/data/site-data";
 import { BOT_FLEET, Bot } from "@/data/bot-data";
 import { ARENA_EVENTS, ArenaEvent } from "@/data/events-data";
 import { ROST_ALBUMS, RostAlbum } from "@/data/gallery-data";
-import { TEAM_MEMBERS, TeamMember } from "@/data/team-data";
+import { TEAM_MEMBERS } from "@/data/team-data";
+import { CONSTITUTION_DATA } from "@/data/constitution-data";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { AboutSection } from "@/components/about-section";
 
 const BotDetailModal = dynamic(
   () => import("@/components/bot-detail-modal").then((mod) => mod.BotDetailModal),
@@ -63,8 +44,7 @@ export default function HomePage() {
   const [selectedBot, setSelectedBot] = useState<Bot | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<ArenaEvent | null>(null);
   const [selectedAlbum, setSelectedAlbum] = useState<RostAlbum | null>(null);
-
-  // Quick contact dispatch state
+  const [showAllBoard, setShowAllBoard] = useState(false);
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactCategory, setContactCategory] = useState("Recruitment");
@@ -72,46 +52,26 @@ export default function HomePage() {
   const [isSubmittingContact, setIsSubmittingContact] = useState(false);
   const [contactSent, setContactSent] = useState(false);
 
-  const flagshipBots = BOT_FLEET.slice(0, 3);
-  const previewEvents = ARENA_EVENTS;
+  const previewEvents = ARENA_EVENTS.slice(0, 4);
   const previewAlbums = ROST_ALBUMS.slice(0, 4);
-  const [showAllBoard, setShowAllBoard] = useState(false);
   const displayedBoard = showAllBoard ? TEAM_MEMBERS : TEAM_MEMBERS.slice(0, 4);
 
-  const pillarIcons: Record<string, React.ReactNode> = {
-    Shield: <Shield className="w-5 h-5 text-[#ff6b00]" />,
-    Cpu: <Cpu className="w-5 h-5 text-[#ff6b00]" />,
-    Zap: <Zap className="w-5 h-5 text-[#ff6b00]" />,
-    Crosshair: <Crosshair className="w-5 h-5 text-[#ff6b00]" />,
-  };
-
   const scrollToSection = (id: string) => {
-    const lenis = (
-      window as unknown as {
-        lenis?: { scrollTo: (target: string | HTMLElement | number, opts?: object) => void };
-      }
-    ).lenis;
-
-    const el = document.getElementById(id);
-    if (el) {
-      if (lenis) {
-        lenis.scrollTo(el, { offset: -70, duration: 1.2 });
-      } else {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-      window.history.replaceState(null, "", `/#${id}`);
-    }
+    const element = document.getElementById(id);
+    if (!element) return;
+    element.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.replaceState(null, "", `/#${id}`);
   };
 
-  const handleContactSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleContactSubmitOriginal = (event: React.FormEvent) => {
+    event.preventDefault();
     if (!contactName || !contactEmail || !contactMessage) {
       toast.error("TELEMETRY_INCOMPLETE: Please fill in all required fields.");
       return;
     }
 
     setIsSubmittingContact(true);
-    setTimeout(() => {
+    window.setTimeout(() => {
       setIsSubmittingContact(false);
       setContactSent(true);
       toast.success("Message transmitted successfully.", {
@@ -124,16 +84,12 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-transparent">
-      {/* =========================================================================
-          TOPIC 01: HOME (HERO SECTION)
-          ========================================================================= */}
+    <div className="relative min-h-screen overflow-hidden bg-transparent">
       <section
         id="home"
-        className="relative h-screen h-[100dvh] w-full flex flex-col justify-center items-start text-left px-4 sm:px-8 lg:px-16 pt-20 sm:pt-24 pb-16 overflow-hidden"
+        className="relative flex min-h-[92dvh] w-full items-center overflow-hidden px-5 pb-12 pt-28 sm:px-8 sm:pb-16 lg:px-16"
       >
-        {/* ROST hero artwork */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/assets/rost-hero.png"
             alt=""
@@ -148,666 +104,323 @@ export default function HomePage() {
           <div className="hero-light-sweep absolute inset-0" />
         </div>
 
-        {/* Ambient Radial Glowing Orbs */}
-        <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-b from-[#ff6b00]/15 via-transparent to-transparent rounded-full blur-3xl pointer-events-none z-[1]" />
-        <div className="absolute inset-0 bg-grid-cyber opacity-20 pointer-events-none z-[1]" />
-
-        <div className="relative z-10 max-w-4xl w-full space-y-6">
+        <div className="relative z-10 mx-auto w-full max-w-6xl">
           <ScrollReveal direction="down" duration={0.7}>
-            {/* Giant Futuristic Headline */}
-            <div className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black font-mono tracking-tight text-[#fafafa] leading-[1.1] uppercase">
-                ROBOTIC SOCIETY OF <span className="text-[#ff6b00] text-glow-orange">TECHNOLOGY</span>
+            <div className="max-w-3xl">
+              <div className="mb-5 flex items-center gap-3 font-mono text-[11px] font-bold tracking-[0.22em] text-[#ff7a1a] uppercase">
+                <span className="h-px w-10 bg-[#ff6b00]" />
+                Faculty of Technology / ROST
+              </div>
+
+              <h1 className="max-w-[820px] text-[clamp(2.7rem,7vw,5.8rem)] font-black leading-[0.94] tracking-[-0.055em] text-[#fafafa]">
+                Building the Future
+                <span className="block text-[#ff6b00]">Through Robotics</span>
               </h1>
-              <p className="text-sm sm:text-lg font-mono text-[#ff7a1a] tracking-widest uppercase font-semibold">
-                &ldquo;{SITE_CONFIG.tagline}&rdquo;
+
+              <p className="mt-6 max-w-2xl text-base leading-7 text-[#d4d4d4] sm:text-lg sm:leading-8">
+                ROST brings students together to learn, build, and compete through hands-on robotics,
+                embedded systems, IoT, and real-world engineering.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/projects"
+                  className="rost-primary-button inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-bold"
+                >
+                  Explore Our Projects
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="rost-secondary-button inline-flex min-h-12 items-center justify-center rounded-lg px-6 text-sm font-bold"
+                >
+                  Join ROST
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scrollToSection("about")}
+          className="absolute bottom-7 left-5 z-10 flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-[#a3a3a3] uppercase transition-colors hover:text-[#ff7a1a] sm:left-8 lg:left-16"
+          aria-label="Scroll to About ROST"
+        >
+          Discover ROST
+          <ChevronDown className="h-4 w-4 text-[#ff6b00]" />
+        </button>
+      </section>
+
+      <section id="about" className="rost-section px-5 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <ScrollReveal direction="up" duration={0.7}>
+            <div className="section-heading-grid">
+              <div>
+                <p className="section-kicker">About ROST</p>
+                <h2>Engineering ideas into real-world systems.</h2>
+              </div>
+              <p className="section-summary">
+                The Robotic Society of Technology is the official student robotics platform of the
+                Faculty of Technology, Rajarata University of Sri Lanka.
               </p>
             </div>
-
-            {/* Subtitle Description */}
-            <p className="max-w-2xl text-sm sm:text-base text-[#d4d4d4] font-sans leading-relaxed mt-4">
-              {SITE_CONFIG.description}
-            </p>
-
-            {/* Quick Status Bar */}
-            <div className="pt-4 flex flex-wrap items-center justify-start gap-4 sm:gap-6 font-mono text-xs text-[#a3a3a3]">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
-                <span>FOCUS: {SITE_CONFIG.status.focus}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b00]" />
-                <span>HUB: {SITE_CONFIG.status.hub}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
-                <span>STATUS: {SITE_CONFIG.status.innovatorStatus}</span>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-
-        {/* Scroll To Initialize Trigger */}
-        <div className="absolute bottom-6 left-4 sm:left-8 lg:left-16 flex flex-col items-start gap-2 z-10">
-          <button
-            onClick={() => scrollToSection("about")}
-            className="flex items-center gap-2 text-xs sm:text-sm font-mono tracking-widest text-[#a3a3a3] hover:text-[#ff6b00] transition-colors uppercase group cursor-pointer"
-          >
-            <span>SCROLL TO ABOUT</span>
-            <ChevronDown className="w-4 h-4 text-[#ff6b00] group-hover:translate-y-1 transition-transform animate-bounce" />
-          </button>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          TOPIC 02: ABOUT (ROST CONSTITUTION, DIRECTIVES & 4 PILLARS)
-          ========================================================================= */}
-      <AboutSection />
-
-      {/* =========================================================================
-          TOPIC 03: EVENTS (ROST TECHNICAL EVENTS & WORKSHOPS)
-          ========================================================================= */}
-      <section
-        id="events"
-        className="relative py-24 px-4 sm:px-6 bg-transparent border-t border-[#ff6b00]/25 cyber-scanline"
-      >
-        <div className="max-w-6xl mx-auto space-y-12">
-          <ScrollReveal direction="down" duration={0.75}>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <h2 className="text-2xl sm:text-4xl font-mono font-black uppercase text-[#fafafa]">
-                  Events & Technical Programmes
-                </h2>
-                <p className="max-w-xl text-sm font-sans text-[#a3a3a3] leading-relaxed mt-2">
-                  Hands-on robotics workshops, embedded systems bootcamps, hardware hackathons, and technology exhibitions conducted by ROST.
-                </p>
-              </div>
-
-              <Link
-                href="/events"
-                className="text-xs font-mono text-[#ff6b00] hover:underline flex items-center gap-1.5 self-start md:self-auto uppercase tracking-wider"
-              >
-                <span>Explore All ROST Events</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
           </ScrollReveal>
 
-          {/* Event Card Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {previewEvents.map((event, idx) => (
-              <ScrollReveal
-                key={event.id}
-                delay={idx * 130}
-                direction="up"
-                duration={0.8}
-                distance={56}
-                className="h-full flex"
-              >
-                <div
-                  onClick={() => setSelectedEvent(event)}
-                  className="group cursor-pointer w-full rounded-2xl bg-[#141414]/85 backdrop-blur-xl border border-white/10 hover:border-[#ff6b00]/60 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:shadow-[0_0_30px_rgba(255,107,0,0.25)] hover:-translate-y-1.5"
-                >
-                  {/* Event Name */}
-                  <div className="p-5 pb-4">
-                    <h3 className="font-mono text-base sm:text-lg font-bold text-[#fafafa] group-hover:text-[#ff7a1a] transition-colors leading-snug">
-                      {event.title}
-                    </h3>
-                  </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <ScrollReveal direction="left" duration={0.7} className="h-full">
+              <article className="premium-card mission-card h-full p-6 sm:p-8">
+                <div className="premium-card-icon"><Target className="h-5 w-5" /></div>
+                <p className="premium-card-label">Our Vision</p>
+                <h3>Competitors in robotics and artificial intelligence.</h3>
+                <p>{CONSTITUTION_DATA.articles.article2.vision.lead}</p>
+              </article>
+            </ScrollReveal>
+            <ScrollReveal direction="right" duration={0.7} className="h-full">
+              <article className="premium-card mission-card h-full p-6 sm:p-8">
+                <div className="premium-card-icon"><Zap className="h-5 w-5" /></div>
+                <p className="premium-card-label">Our Mission</p>
+                <h3>Learning through mentor-led technical creation.</h3>
+                <p>{CONSTITUTION_DATA.articles.article2.mission.lead}</p>
+              </article>
+            </ScrollReveal>
+          </div>
 
-                  {/* Event Image */}
-                  <div className="relative w-full h-56 sm:h-64 overflow-hidden bg-[#0a0a0a]">
-                    <Image
-                      src={event.image}
-                      alt={event.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/70 via-transparent to-transparent opacity-60" />
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
+          <div className="mt-6 flex justify-end">
+            <Link href="/about" className="text-link">
+              Explore ROST Constitution & Objectives <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          TOPIC 04: PROJECTS (SQUADRON HARDWARE & FLEET)
-          ========================================================================= */}
-      <section
-        id="projects"
-        className="relative py-24 px-4 sm:px-6 bg-transparent border-t border-[#ff6b00]/25 cyber-scanline"
-      >
-        <div className="max-w-6xl mx-auto space-y-14">
-          <ScrollReveal direction="down" duration={0.75}>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <section id="projects" className="rost-section px-5 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <ScrollReveal direction="down" duration={0.7}>
+            <div className="section-heading-grid">
               <div>
-                <h2 className="text-2xl sm:text-4xl font-mono font-black uppercase text-[#fafafa]">
-                  Robotics & Technology Projects
-                </h2>
-                <p className="max-w-xl text-sm font-sans text-[#a3a3a3] leading-relaxed mt-2">
-                  Applied robotics, IoT systems, autonomous rovers, and embedded firmware engineered by ROST student teams.
-                </p>
+                <p className="section-kicker">Technical Work</p>
+                <h2>Featured projects</h2>
               </div>
-
-              <Link
-                href="/projects"
-                className="text-xs font-mono text-[#ff6b00] hover:underline flex items-center gap-1.5 self-start md:self-auto uppercase tracking-wider"
-              >
-                <span>Explore All Engineering Projects & Repositories</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+              <Link href="/projects" className="text-link md:justify-self-end">
+                View all projects <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </ScrollReveal>
 
-          {/* 3-Column Card Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {flagshipBots.length > 0 ? (
-              flagshipBots.map((bot, idx) => (
-                <ScrollReveal
-                  key={bot.id}
-                  delay={idx * 130}
-                  direction="up"
-                  duration={0.8}
-                  distance={56}
-                  className="h-full flex"
-                >
-                  <div className="w-full group relative rounded-2xl bg-[#141414]/75 backdrop-blur-xl border border-white/10 hover:border-[#ff6b00]/60 transition-all duration-300 flex flex-col overflow-hidden hover:shadow-[0_0_30px_rgba(255,107,0,0.25)] hover:-translate-y-1">
-                    {/* Bot Card Image */}
-                    <div className="relative aspect-video w-full overflow-hidden bg-[#0d0d0d]">
-                      <Image
-                        src={bot.image}
-                        alt={bot.name}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 768px) 100vw, 400px"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent opacity-80" />
-
-                      <div className="absolute top-3 left-3 text-[10px] font-mono px-2 py-0.5 rounded bg-[#080808]/90 text-[#ff6b00] border border-[#ff6b00]/30 font-semibold backdrop-blur-sm">
-                        {bot.weightClass}
-                      </div>
-
-                      <div className="absolute top-3 right-3 text-[9px] font-mono px-2 py-0.5 rounded bg-[#1c1c1c]/90 text-[#22c55e] border border-[#22c55e]/30 font-bold">
-                        {bot.status}
-                      </div>
+          {BOT_FLEET.length > 0 ? (
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {BOT_FLEET.slice(0, 3).map((bot, index) => (
+                <ScrollReveal key={bot.id} delay={index * 100} className="h-full">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBot(bot)}
+                    className="project-card group w-full text-left"
+                  >
+                    <div className="relative aspect-[16/11] overflow-hidden">
+                      <Image src={bot.image} alt={bot.name} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                     </div>
-
-                    {/* Card Content */}
-                    <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <h3 className="font-mono text-xl font-bold text-[#fafafa] group-hover:text-[#ff6b00] transition-colors">
-                            {bot.name}
-                          </h3>
-                          <span className="text-[10px] font-mono text-[#737373]">
-                            {bot.codename}
-                          </span>
-                        </div>
-
-                        <p className="text-xs text-[#a3a3a3] line-clamp-2 leading-relaxed">
-                          {bot.description}
-                        </p>
-                      </div>
-
-                      {/* Component Tech Tags */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {bot.tags.slice(0, 3).map((tag, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#181818] border border-[#262626] text-[#737373]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Inspect CTA Trigger */}
-                      <button
-                        onClick={() => setSelectedBot(bot)}
-                        className="w-full mt-2 py-2 px-3 rounded-xl bg-[#171717] hover:bg-[#ff6b00] text-[#fafafa] hover:text-[#080808] border border-[#262626] hover:border-[#ff6b00] text-xs font-mono font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <span>Project Details</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
+                    <div className="p-5">
+                      <p className="project-meta">{bot.division}</p>
+                      <h3>{bot.name}</h3>
+                      <p>{bot.description}</p>
+                      <span className="project-link">View details <ArrowRight className="h-4 w-4" /></span>
                     </div>
-                  </div>
+                  </button>
                 </ScrollReveal>
-              ))
-            ) : (
-              [1, 2, 3].map((slot, idx) => (
-                <ScrollReveal
-                  key={slot}
-                  delay={idx * 130}
-                  direction="up"
-                  duration={0.8}
-                  distance={56}
-                  className="h-full flex"
-                >
-                  <div className="w-full group relative rounded-2xl border-2 border-dashed border-white/15 bg-[#141414]/60 backdrop-blur-xl overflow-hidden flex flex-col justify-between hover:border-[#ff6b00]/40 transition-all duration-300">
-                    {/* Empty Image Placeholder */}
-                    <div className="relative aspect-video w-full bg-[#0d0d0d] flex flex-col items-center justify-center gap-2 border-b border-white/10 text-[#555555]">
-                      <div className="w-10 h-10 rounded-xl bg-[#171717] border border-white/10 flex items-center justify-center text-[#737373] group-hover:text-[#ff6b00] transition-colors">
-                        <Plus className="w-5 h-5" />
-                      </div>
-                      <span className="text-[11px] font-mono text-[#737373] uppercase tracking-wider">
-                        Project Image / CAD
-                      </span>
-                    </div>
-
-                    {/* Empty Content Placeholder */}
-                    <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <h3 className="font-mono text-base sm:text-lg font-bold text-[#a3a3a3]">
-                            Project Slot 0{slot}
-                          </h3>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1c1c1c] text-[#ff6b00] border border-[#ff6b00]/30 font-semibold">
-                            To Be Filled
-                          </span>
-                        </div>
-
-                        <p className="text-xs text-[#555555] font-sans leading-relaxed">
-                          Reserved for upcoming ROST robotics, IoT, or embedded systems project. Details will be populated here.
-                        </p>
-                      </div>
-
-                      {/* Component Tech Tags */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#181818] border border-dashed border-white/10 text-[#555555]">
-                          + Hardware
-                        </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#181818] border border-dashed border-white/10 text-[#555555]">
-                          + Firmware
-                        </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#181818] border border-dashed border-white/10 text-[#555555]">
-                          + IoT
-                        </span>
-                      </div>
-
-                      {/* Inspect CTA Trigger */}
-                      <div className="w-full mt-2 py-2 px-3 rounded-xl bg-[#171717]/60 border border-dashed border-white/10 text-center text-xs font-mono font-medium text-[#737373] tracking-wider uppercase">
-                        Slot Available
-                      </div>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          TOPIC 05: GALLERY (VISUAL TELEMETRY ARCHIVES)
-          ========================================================================= */}
-      <section
-        id="gallery"
-        className="relative py-24 px-4 sm:px-6 bg-transparent border-t border-[#ff6b00]/25 cyber-scanline"
-      >
-        <div className="max-w-6xl mx-auto space-y-12">
-          <ScrollReveal direction="down" duration={0.75}>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <h2 className="text-2xl sm:text-4xl font-mono font-black uppercase text-[#fafafa]">
-                  Event Albums & Memorable Moments
-                </h2>
-                <p className="max-w-xl text-sm font-sans text-[#a3a3a3] leading-relaxed mt-2">
-                  Capturing unforgettable memories from ROST workshops, technical sessions, annual general meetings, and university robotics initiatives.
-                </p>
-              </div>
-
-              <Link
-                href="/gallery"
-                className="text-xs font-mono text-[#ff6b00] hover:underline flex items-center gap-1.5 self-start md:self-auto uppercase tracking-wider"
-              >
-                <span>View All Event Albums & Moments</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              ))}
             </div>
-          </ScrollReveal>
-
-          {/* 4-Item Gallery Highlights Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {previewAlbums.map((album, idx) => (
-              <ScrollReveal
-                key={album.id}
-                delay={idx * 110}
-                direction="up"
-                duration={0.8}
-                distance={52}
-                className="h-full flex"
-              >
-                <div
-                  onClick={() => setSelectedAlbum(album)}
-                  className="w-full group relative rounded-2xl bg-[#141414]/75 backdrop-blur-xl border border-white/10 hover:border-[#ff6b00]/60 transition-all overflow-hidden flex flex-col justify-between hover:shadow-[0_0_25px_rgba(255,107,0,0.25)] hover:-translate-y-1 cursor-pointer"
-                >
-                  <div className="p-4 pb-3">
-                    <h3 className="font-mono text-sm font-bold text-[#fafafa] group-hover:text-[#ff6b00] transition-colors leading-snug line-clamp-1">
-                      {album.name}
-                    </h3>
-                  </div>
-
-                  <div className="relative aspect-video w-full overflow-hidden bg-[#0d0d0d]">
-                    <Image
-                      src={album.coverImage || album.image}
-                      alt={album.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 768px) 100vw, 300px"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent opacity-75" />
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          TOPIC 06: BOARD (EXECUTIVE SQUADRON LEADS)
-          ========================================================================= */}
-      <section
-        id="board"
-        className="relative py-24 px-4 sm:px-6 bg-transparent border-t border-[#ff6b00]/25 cyber-scanline"
-      >
-        <div className="max-w-6xl mx-auto space-y-12">
-          <ScrollReveal direction="down" duration={0.75}>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <h2 className="text-2xl sm:text-4xl font-mono font-black uppercase text-[#fafafa]">
-                  Executive Directorate & Squadron Leads
-                </h2>
-                <p className="max-w-xl text-sm font-sans text-[#a3a3a3] leading-relaxed mt-2">
-                  Meet the student engineers and executive leads directing ROST technical initiatives, workshops, and society operations.
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Executive Board Leadership Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {displayedBoard.map((member, idx) => (
-              <ScrollReveal
-                key={member.id}
-                delay={(idx % 4) * 100}
-                direction="up"
-                duration={0.7}
-                distance={40}
-                className="h-full flex"
-              >
-                <div
-                  className="w-full group rounded-2xl bg-[#141414]/80 backdrop-blur-xl border border-white/10 hover:border-[#ff6b00]/60 transition-all p-5 flex flex-col justify-between hover:shadow-[0_0_25px_rgba(255,107,0,0.25)] hover:-translate-y-1"
-                >
-                  <div className="space-y-4">
-                    <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-[#0d0d0d] border border-[#222222]">
-                      <Image
-                        src={member.image}
-                        alt={member.name}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/80 via-transparent to-transparent opacity-60" />
-                    </div>
-
-                    <div className="space-y-1.5 text-center sm:text-left">
-                      <h3 className="font-mono text-base font-bold text-[#fafafa] group-hover:text-[#ff6b00] transition-colors line-clamp-1">
-                        {member.name}
-                      </h3>
-                      <div className="text-xs font-mono text-[#ff7a1a] font-semibold">
-                        {member.role}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-
-          {/* Action Button: FULL EXECUTIVE BOARD */}
-          <div className="flex justify-center pt-4">
-            {!showAllBoard ? (
-              <button
-                type="button"
-                onClick={() => setShowAllBoard(true)}
-                className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#ffa040] text-[#080808] font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_0_25px_rgba(255,107,0,0.35)] hover:shadow-[0_0_35px_rgba(255,107,0,0.5)] cursor-pointer hover:scale-105 active:scale-95"
-              >
-                <Users className="w-4 h-4" />
-                <span>FULL EXECUTIVE BOARD</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowAllBoard(false)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#141414] hover:bg-[#1f1f1f] border border-[#ff6b00]/40 text-[#ff7a1a] hover:text-[#ffa040] font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer hover:scale-105 active:scale-95"
-              >
-                <span>SHOW TOP OFFICERS ONLY</span>
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          TOPIC 07: CONTACT (TRANSMISSION BEACON & COMMS)
-          ========================================================================= */}
-      <section
-        id="contact"
-        className="relative py-24 px-4 sm:px-6 bg-transparent border-t border-[#ff6b00]/25 cyber-scanline"
-      >
-        <div className="max-w-6xl mx-auto space-y-12">
-          <ScrollReveal direction="down" duration={0.75}>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <h2 className="text-2xl sm:text-4xl font-mono font-black uppercase text-[#fafafa]">
-                  Connect With ROST Command
-                </h2>
-                <p className="max-w-xl text-sm font-sans text-[#a3a3a3] leading-relaxed mt-2">
-                  Apply for student membership, propose technical collaborations, or partner on upcoming society workshops.
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Contact Main Grid: Interactive Form + Quick Comms Panels */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Quick Dispatch Form */}
-            <ScrollReveal direction="up" duration={0.8} distance={52} className="lg:col-span-7">
-              <div className="rounded-2xl bg-[#141414]/75 backdrop-blur-xl border border-white/10 p-6 sm:p-8 space-y-6 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
-                <div className="space-y-1">
-                  <h3 className="text-base font-mono font-bold text-[#fafafa] uppercase">
-                    Send a Message
-                  </h3>
-                  <p className="text-xs text-[#a3a3a3]">
-                    Squad leadership reviews all incoming recruit dossiers and sponsorship proposals daily.
+          ) : (
+            <ScrollReveal direction="up" duration={0.7}>
+              <div className="mt-10 grid min-h-[220px] place-items-center rounded-2xl border border-[#262626] bg-[#101010]/80 px-6 text-center">
+                <div className="max-w-xl">
+                  <Cpu className="mx-auto h-7 w-7 text-[#ff6b00]" />
+                  <h3 className="mt-4 font-mono text-xl font-bold text-[#fafafa]">Project registry</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#a3a3a3]">
+                    Explore ROST activities and technical platforms through the projects directory.
                   </p>
+                  <Link href="/projects" className="rost-secondary-button mt-5 inline-flex min-h-11 items-center rounded-lg px-5 text-xs font-bold">
+                    Open Projects Directory
+                  </Link>
                 </div>
-
-                {contactSent ? (
-                  <div className="p-6 rounded-xl bg-[#0e2a14] border border-[#22c55e]/40 text-xs font-mono text-[#22c55e] space-y-3">
-                    <div className="flex items-center gap-2 text-base font-bold">
-                      <CheckCircle2 className="w-5 h-5" />
-                      <span>MESSAGE SENT SUCCESSFULLY</span>
-                    </div>
-                    <p className="text-xs text-[#86efac]">
-                      Your message has been securely routed to our recruitment marshals and executive leads.
-                    </p>
-                    <button
-                      onClick={() => setContactSent(false)}
-                      className="px-4 py-2 rounded-lg bg-[#141414] text-[#fafafa] border border-[#262626] hover:border-[#ff6b00] transition-colors cursor-pointer"
-                    >
-                      Send another transmission &rarr;
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleContactSubmit} className="space-y-4 font-mono text-xs">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-[10px] text-[#737373] mb-1">
-                          OPERATIVE NAME *
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          placeholder="e.g. Alex Mercer"
-                          value={contactName}
-                          onChange={(e) => setContactName(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00]"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-[10px] text-[#737373] mb-1">
-                          DISPATCH EMAIL *
-                        </label>
-                        <input
-                          type="email"
-                          required
-                          placeholder="alex@institution.edu"
-                          value={contactEmail}
-                          onChange={(e) => setContactEmail(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00]"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] text-[#737373] mb-1">
-                        TRANSMISSION CATEGORY
-                      </label>
-                      <select
-                        value={contactCategory}
-                        onChange={(e) => setContactCategory(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-[#fafafa] focus:outline-none focus:border-[#ff6b00]"
-                      >
-                        <option value="Recruitment">Student Recruitment & Squadron Tryouts</option>
-                        <option value="Sponsorship">Corporate Component / Hardware Sponsorship</option>
-                        <option value="Competition">Competitions, Hackathons & Workshops</option>
-                        <option value="Research">Academic Mechatronics Research Collaboration</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] text-[#737373] mb-1">
-                        MESSAGE BRIEFING *
-                      </label>
-                      <textarea
-                        rows={4}
-                        required
-                        placeholder="Provide details about your engineering background, project ideas, or partnership objectives..."
-                        value={contactMessage}
-                        onChange={(e) => setContactMessage(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-[#fafafa] placeholder:text-[#555555] focus:outline-none focus:border-[#ff6b00]"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={isSubmittingContact}
-                      className="w-full py-3 px-4 rounded-xl bg-[#ff6b00] hover:bg-[#ffa040] text-[#080808] font-bold text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(255,107,0,0.35)] cursor-pointer disabled:opacity-50"
-                    >
-                      <Send className="w-4 h-4" />
-                      <span>{isSubmittingContact ? "Transmitting..." : "Send Secure Transmission"}</span>
-                    </button>
-                  </form>
-                )}
               </div>
             </ScrollReveal>
+          )}
+        </div>
+      </section>
 
-            {/* Quick-Connect Side Panels with Staggered Cascades */}
-            <div className="lg:col-span-5 space-y-4">
-              {/* Discord Server */}
-              <ScrollReveal direction="up" delay={120} duration={0.8} distance={52}>
-                <a
-                  href={SITE_CONFIG.socials.discord}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-5 rounded-2xl bg-[#141414]/75 backdrop-blur-xl border border-white/10 hover:border-[#ff6b00]/60 transition-all flex items-start gap-4 group cursor-pointer block hover:-translate-y-0.5"
-                >
-                  <div className="p-3 rounded-xl bg-[#171717] border border-[#262626] text-[#ff6b00] group-hover:scale-110 transition-transform">
-                    <MessageSquare className="w-5 h-5" />
+      <section id="events" className="rost-section px-5 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <ScrollReveal direction="down" duration={0.7}>
+            <div className="section-heading-grid">
+              <div>
+                <p className="section-kicker">Activities</p>
+                <h2>Events & workshops</h2>
+              </div>
+              <Link href="/events" className="text-link md:justify-self-end">
+                Explore all events <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </ScrollReveal>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {previewEvents.map((event, index) => (
+              <ScrollReveal key={event.id} delay={index * 90} className="h-full">
+                <button type="button" onClick={() => setSelectedEvent(event)} className="event-card group w-full text-left">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image src={event.image} alt={event.title} fill sizes="(max-width:768px) 100vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                    <div className="event-card-status">{event.status}</div>
                   </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm font-bold text-[#fafafa] group-hover:text-[#ff6b00] transition-colors">
-                        Discord Comms Server
-                      </span>
-                      <ExternalLink className="w-3.5 h-3.5 text-[#737373]" />
-                    </div>
-                    <p className="text-xs text-[#a3a3a3]">
-                      Join 1,200+ roboticists discussing FreeRTOS, CNC machining, and robotics project showcases.
-                    </p>
+                  <div className="p-5">
+                    <div className="event-meta"><Calendar className="h-3.5 w-3.5" /> {event.date}</div>
+                    <h3>{event.title}</h3>
+                    <p>{event.description}</p>
                   </div>
-                </a>
+                </button>
               </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              {/* Physical Lab Facility Coordinates */}
-              <ScrollReveal direction="up" delay={240} duration={0.8} distance={52}>
-                <div className="p-5 rounded-2xl bg-[#141414]/75 backdrop-blur-xl border border-white/10 space-y-3">
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-xl bg-[#171717] border border-[#262626] text-[#ff6b00]">
-                      <MapPin className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-mono text-sm font-bold text-[#fafafa]">
-                        Robotics & Embedded Systems Lab
-                      </h4>
-                      <div className="text-[10px] font-mono text-[#ff7a1a]">
-                        FACULTY OF TECHNOLOGY • ROOM 104-B
-                      </div>
-                    </div>
+      <section id="gallery" className="rost-section px-5 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <ScrollReveal direction="down" duration={0.7}>
+            <div className="section-heading-grid">
+              <div>
+                <p className="section-kicker">Visual archive</p>
+                <h2>Life at ROST</h2>
+              </div>
+              <Link href="/gallery" className="text-link md:justify-self-end">
+                View gallery <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </ScrollReveal>
+
+          <div className="gallery-grid mt-10">
+            {previewAlbums.map((album, index) => (
+              <ScrollReveal key={album.id} delay={index * 90} className="h-full">
+                <button type="button" onClick={() => setSelectedAlbum(album)} className="gallery-card group w-full text-left">
+                  <Image src={album.coverImage || album.image} alt={album.name} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.035]" />
+                  <div className="gallery-card-overlay" />
+                  <div className="gallery-card-copy">
+                    <p>{album.category}</p>
+                    <h3>{album.name}</h3>
                   </div>
-                  <p className="text-xs text-[#a3a3a3] font-mono leading-relaxed">
-                    {SITE_CONFIG.affiliation.faculty} <br />
-                    {SITE_CONFIG.affiliation.lab} <br />
-                    {SITE_CONFIG.affiliation.university}
-                  </p>
+                </button>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="board" className="rost-section px-5 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <ScrollReveal direction="down" duration={0.7}>
+            <div className="section-heading-grid">
+              <div>
+                <p className="section-kicker">Leadership</p>
+                <h2>Executive board</h2>
+              </div>
+              <Link href="/board" className="text-link md:justify-self-end">
+                Meet the full board <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </ScrollReveal>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+            {displayedBoard.map((member, index) => (
+              <ScrollReveal key={member.id} delay={(index % 4) * 80} className="h-full">
+                <article className="board-card group h-full">
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    <Image src={member.image} alt={member.name} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover grayscale-[12%] transition duration-700 group-hover:scale-[1.035] group-hover:grayscale-0" />
+                  </div>
+                  <div className="p-4 sm:p-5">
+                    <h3>{member.name}</h3>
+                    <p>{member.role}</p>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {TEAM_MEMBERS.length > 4 && (
+            <div className="mt-7 flex justify-center">
+              <button type="button" onClick={() => setShowAllBoard((value) => !value)} className="rost-secondary-button min-h-11 rounded-lg px-5 text-xs font-bold">
+                {showAllBoard ? "Show Featured Board" : "View Full Executive Board"}
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section id="contact" className="rost-section px-5 pb-20 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <div className="contact-panel grid overflow-hidden lg:grid-cols-[1fr_0.72fr]">
+            <div className="p-6 sm:p-9">
+              <p className="section-kicker">Get in touch</p>
+              <h2>Start a conversation with ROST.</h2>
+              {contactSent ? (
+                <div className="mt-7 rounded-xl border border-[#22c55e]/40 bg-[#0e2a14] p-5 text-sm text-[#86efac]">
+                  <div className="flex items-center gap-2 font-bold"><CheckCircle2 className="h-5 w-5" /> Message sent successfully</div>
+                  <button type="button" onClick={() => setContactSent(false)} className="mt-4 text-xs underline">Send another message</button>
                 </div>
-              </ScrollReveal>
+              ) : (
+                <form onSubmit={handleContactSubmitOriginal} className="mt-7 grid gap-4 sm:grid-cols-2">
+                  <label className="contact-field">
+                    <span>Name *</span>
+                    <input required value={contactName} onChange={(event) => setContactName(event.target.value)} placeholder="Your name" />
+                  </label>
+                  <label className="contact-field">
+                    <span>Email *</span>
+                    <input required type="email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} placeholder="you@example.com" />
+                  </label>
+                  <label className="contact-field sm:col-span-2">
+                    <span>Category</span>
+                    <select value={contactCategory} onChange={(event) => setContactCategory(event.target.value)}>
+                      <option value="Recruitment">Student Recruitment</option>
+                      <option value="Sponsorship">Hardware / Sponsorship</option>
+                      <option value="Competition">Competition or Workshop</option>
+                      <option value="Research">Research Collaboration</option>
+                    </select>
+                  </label>
+                  <label className="contact-field sm:col-span-2">
+                    <span>Message *</span>
+                    <textarea required rows={4} value={contactMessage} onChange={(event) => setContactMessage(event.target.value)} placeholder="Tell us how you'd like to work with ROST." />
+                  </label>
+                  <button type="submit" disabled={isSubmittingContact} className="rost-primary-button flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-bold sm:col-span-2">
+                    <Send className="h-4 w-4" />
+                    {isSubmittingContact ? "Sending..." : "Send Message"}
+                  </button>
+                </form>
+              )}
+            </div>
 
-              {/* GitHub Firmware Repositories */}
-              <ScrollReveal direction="up" delay={360} duration={0.8} distance={52}>
-                <a
-                  href={SITE_CONFIG.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-5 rounded-2xl bg-[#121212] border border-[#262626] hover:border-[#ff6b00]/60 transition-all flex items-start gap-4 group cursor-pointer block hover:-translate-y-0.5"
-                >
-                  <div className="p-3 rounded-xl bg-[#171717] border border-[#262626] text-[#ff6b00] group-hover:scale-110 transition-transform">
-                    <GithubIcon className="w-5 h-5" />
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm font-bold text-[#fafafa] group-hover:text-[#ff6b00] transition-colors">
-                        GitHub Open Source Firmware
-                      </span>
-                      <ExternalLink className="w-3.5 h-3.5 text-[#737373]" />
-                    </div>
-                    <p className="text-xs text-[#a3a3a3]">
-                      Fork our ROS2 Humble packages, STM32 FOC motor controllers, and KiCAD board layouts.
-                    </p>
-                  </div>
+            <div className="contact-aside p-6 sm:p-9">
+              <p className="section-kicker">ROST Command</p>
+              <div className="mt-6 space-y-5">
+                <a href={SITE_CONFIG.socials.discord} target="_blank" rel="noopener noreferrer" className="contact-link">
+                  <MessageSquare className="h-5 w-5" />
+                  <span><strong>Discord</strong><small>Join the ROST community</small></span>
+                  <ExternalLink className="ml-auto h-4 w-4" />
                 </a>
-              </ScrollReveal>
+                <a href={SITE_CONFIG.socials.github} target="_blank" rel="noopener noreferrer" className="contact-link">
+                  <GithubIcon className="h-5 w-5" />
+                  <span><strong>GitHub</strong><small>Explore open-source work</small></span>
+                  <ExternalLink className="ml-auto h-4 w-4" />
+                </a>
+                <div className="contact-link">
+                  <MapPin className="h-5 w-5" />
+                  <span><strong>Faculty Lab</strong><small>{SITE_CONFIG.affiliation.faculty}</small></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          INTERACTIVE MODALS (TELEMETRY INSPECTORS & LIGHTBOX)
-          ========================================================================= */}
-      {/* Bot Subsystems Deep-Link Modal */}
       <BotDetailModal bot={selectedBot} onClose={() => setSelectedBot(null)} />
-
-      {/* Arena Event Registration Deep-Link Modal */}
       <EventDetailModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />
-
-      {/* Album Detail & Photo Collection Modal */}
       <AlbumDetailModal album={selectedAlbum} onClose={() => setSelectedAlbum(null)} />
     </div>
   );
