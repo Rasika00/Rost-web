@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { CanvasParticles } from "@/components/canvas-particles";
+import { HeroRoboticsAnimation } from "@/components/hero-robotics-animation";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { SITE_CONFIG } from "@/data/site-data";
 import { BOT_FLEET, Bot } from "@/data/bot-data";
@@ -61,45 +62,7 @@ const AlbumDetailModal = dynamic(
 );
 
 export default function HomePage() {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
-  const [enableHeroVideo, setEnableHeroVideo] = useState(false);
-
-  useEffect(() => {
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    setEnableHeroVideo(!isMobile && !reduceMotion && !saveData);
-  }, []);
-
-  useEffect(() => {
-    if (!enableHeroVideo) return;
-    const video = videoRef.current;
-    if (video) {
-      video.playbackRate = 1.25;
-    }
-
-    const hero = heroSectionRef.current;
-    if (!hero || !video) return;
-
-    // Pause video when scrolled out of view to save battery and GPU/CPU decoding power
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, [enableHeroVideo]);
-
   const [selectedBot, setSelectedBot] = useState<Bot | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<ArenaEvent | null>(null);
   const [selectedAlbum, setSelectedAlbum] = useState<RostAlbum | null>(null);
@@ -173,41 +136,8 @@ export default function HomePage() {
         ref={heroSectionRef}
         className="relative h-screen h-[100dvh] w-full flex flex-col justify-center items-start text-left px-4 sm:px-8 lg:px-16 pt-20 sm:pt-24 pb-16 overflow-hidden"
       >
-        {/* Looping Hero Background Video fixed to exact web screen size */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center md:bg-[none]"
-            style={{ backgroundImage: "url('/images/rost-loader-frame.webp')" }}
-            aria-hidden="true"
-          />
-          {enableHeroVideo && (
-            <video
-              ref={videoRef}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              width="1280"
-              height="720"
-              poster="/images/rost-loader-frame.webp"
-              style={{ transform: "translateZ(0)", willChange: "transform" }}
-              className="absolute inset-0 w-full h-full min-w-full min-h-full object-cover object-center opacity-85 brightness-95 contrast-105"
-              src={SITE_CONFIG.heroVideo}
-            />
-          )}
-          {/* Directional Contrast Gradient: Darkens left side for text readability while leaving the rest vivid */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/70 to-[#080808]/20" />
-          {/* Subtle Vertical Fade for Seamless Section Blending */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/50 via-transparent to-[#080808]" />
-        </div>
-
-        {/* Interactive Circuit Particle Canvas Background */}
-        <CanvasParticles className="z-[1]" />
-
-        {/* Ambient Radial Glowing Orbs */}
-        <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-b from-[#ff6b00]/15 via-transparent to-transparent rounded-full blur-3xl pointer-events-none z-[1]" />
-        <div className="absolute inset-0 bg-grid-cyber opacity-20 pointer-events-none z-[1]" />
+        {/* High-Performance Robotics Autonomous & Circuit Background Animation */}
+        <HeroRoboticsAnimation className="z-0" />
 
         <div className="relative z-10 max-w-4xl w-full space-y-6">
           <ScrollReveal direction="down" duration={0.7}>
