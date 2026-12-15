@@ -8,7 +8,6 @@ import {
   ArrowRight,
   ChevronDown,
   ExternalLink,
-  MapPin,
   MessageSquare,
   Send,
   Target,
@@ -361,10 +360,6 @@ export default function HomePage() {
                   <span><strong>Facebook</strong><small>Follow ROST</small></span>
                   <ExternalLink className="ml-auto h-4 w-4" />
                 </a>
-                <div className="contact-link">
-                  <MapPin className="h-5 w-5" />
-                  <span><strong>Faculty Lab</strong><small>{SITE_CONFIG.affiliation.faculty}</small></span>
-                </div>
               </div>
             </div>
           </div>
