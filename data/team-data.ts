@@ -133,7 +133,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: "wpd-fernando",
     name: "W.P.D. Fernando",
     callsign: "JRED-06",
-    role: "Junior Editor & Content Development Lead",
+    role: "Content Development Lead",
     division: "Editorial & Content",
     tier: "Executive Committee",
     term: "2025–2026",
@@ -146,7 +146,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       "Curates academic highlights and student technology showcases",
     ],
     officeHours: "Thursdays 15:00 - 17:30 (Content Lab)",
-    image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664115/Gemini_Generated_Image_jmx8dyjmx8dyjmx8_1.jpg",
+    image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664073/63b707df-a431-496b-a1a0-1e634be37543.webp",
     socials: {
       email: "rost@tec.rjt.ac.lk",
     },
@@ -368,7 +368,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     officeHours: "Tuesdays 14:00 - 17:00 (Finance Office)",
     image: "https://res.cloudinary.com/pasongqn/image/upload/v1794664012/61fa73e3-db88-4cf2-9e2a-b25cf3fc1aef.webp",
     socials: {
-      email: "rost@tec.rjt.ac.lk",
+      email: "rasikapriyanath62@gmail.com",
     },
   },
 ];
