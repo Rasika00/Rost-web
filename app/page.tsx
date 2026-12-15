@@ -55,7 +55,7 @@ export default function HomePage() {
     window.history.replaceState(null, "", `/#${id}`);
   };
 
-  const handleContactSubmitOriginal = (event: React.FormEvent) => {
+  const handleContactSubmitOriginal = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!contactName || !contactEmail || !contactMessage) {
       toast.error("Please complete all required fields before sending.");
@@ -63,16 +63,40 @@ export default function HomePage() {
     }
 
     setIsSubmittingContact(true);
-    window.setTimeout(() => {
-      setIsSubmittingContact(false);
-      setContactSent(true);
-      toast.success("Your message has been sent.", {
-        description: `A confirmation has been sent to ${contactEmail}`,
+    try {
+      const formData = new FormData();
+      formData.append("access_key", SITE_CONFIG.web3formsKey);
+      formData.append("subject", `ROST Website Inquiry: ${contactCategory}`);
+      formData.append("from_name", "ROST Website");
+      formData.append("name", contactName);
+      formData.append("email", contactEmail);
+      formData.append("category", contactCategory);
+      formData.append("message", contactMessage);
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
       });
-      setContactName("");
-      setContactEmail("");
-      setContactMessage("");
-    }, 600);
+
+      const result = await response.json();
+      if (response.ok && result.success) {
+        setContactSent(true);
+        toast.success("Your message has been sent.", {
+          description: "We will get back to you soon.",
+        });
+        setContactName("");
+        setContactEmail("");
+        setContactMessage("");
+      } else {
+        console.error("Web3Forms error:", result);
+        toast.error(result.message || "Failed to send message. Please try again.");
+      }
+    } catch (error) {
+      console.error("Contact form error:", error);
+      toast.error("Network error. Please try again later.");
+    } finally {
+      setIsSubmittingContact(false);
+    }
   };
 
   return (

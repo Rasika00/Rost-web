@@ -28,7 +28,7 @@ function ContactContent() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!fullName || !email || !message) {
       toast.error("Please fill in all required fields.");
@@ -36,18 +36,41 @@ function ContactContent() {
     }
 
     setIsSubmitting(true);
+    try {
+      const formData = new FormData();
+      formData.append("access_key", SITE_CONFIG.web3formsKey);
+      formData.append("subject", subject || `ROST Contact: ${category}`);
+      formData.append("from_name", "ROST Website");
+      formData.append("name", fullName);
+      formData.append("email", email);
+      formData.append("category", category);
+      formData.append("message", message);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSent(true);
-      toast.success("Message sent successfully.", {
-        description: `Confirmation sent to ${email}`,
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
       });
-      setFullName("");
-      setEmail("");
-      setSubject("");
-      setMessage("");
-    }, 700);
+
+      const result = await response.json();
+      if (response.ok && result.success) {
+        setIsSent(true);
+        toast.success("Message sent successfully.", {
+          description: "We will get back to you soon.",
+        });
+        setFullName("");
+        setEmail("");
+        setSubject("");
+        setMessage("");
+      } else {
+        console.error("Web3Forms error:", result);
+        toast.error(result.message || "Failed to send message. Please try again.");
+      }
+    } catch (error) {
+      console.error("Contact form error:", error);
+      toast.error("Network error. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

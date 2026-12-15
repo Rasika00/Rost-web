@@ -43,6 +43,9 @@ export const SITE_CONFIG = {
     facebook: "https://web.facebook.com/profile.php?id=61586471993631",
     linkedin: "https://www.linkedin.com/company/rost-robotic-society-of-technology",
   },
+  web3formsKey:
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
+    "77bd9b59-f4be-4d5f-9e59-7cfe1838e9eb",
   navItems: [
     { name: "Home", href: "/", sectionId: "home", description: "ROST introduction" },
     { name: "About", href: "/#about", sectionId: "about", description: "Mission, vision, and objectives" },
