@@ -371,4 +371,26 @@ export const TEAM_MEMBERS: TeamMember[] = [
       email: "rasikapriyanath62@gmail.com",
     },
   },
+  {
+    id: "husni-mohomd",
+    name: "Husni Mohomd",
+    callsign: "STRES-07",
+    role: "Senior Treasurer",
+    division: "Finance & Accounts",
+    tier: "Executive Committee",
+    term: "2025–2026",
+    bio: "Senior Treasurer of ROST, overseeing financial governance, institutional funding oversight, budget approvals, and fiscal guidance for society activities.",
+    specialties: ["Financial Governance", "Budget Oversight", "Institutional Compliance", "Advisory Guidance"],
+    responsibilities: [
+      "Oversees overall financial governance and fiscal integrity of the society",
+      "Reviews and approves major budgets, funding proposals, and financial statements",
+      "Guides the Junior Treasurer and Finance team on university financial regulations",
+      "Ensures transparent stewardship of society funds across workshops and events",
+    ],
+    officeHours: "By Appointment (Faculty of Technology)",
+    image: "https://res.cloudinary.com/pasongqn/image/upload/v1797397745/IMG_6713.jpg",
+    socials: {
+      email: "rost@tec.rjt.ac.lk",
+    },
+  },
 ];
